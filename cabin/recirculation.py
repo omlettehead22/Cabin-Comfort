@@ -61,13 +61,13 @@ def settled(cabin, outside, recirculated, people=1, target=22.):
                 fog_margin=glass_temperature(outside, target) - dew_point(water))
 
 
-def drive(cabin, outside, recirculated, people=1, minutes=30, target=22., dt=1.0):
+def drive(cabin, outside, recirculated, people=1, minutes=30, target=22., dt=1.0, start=None):
     """Cold start with a thermostat (proportional + integral), identical for every air setting."""
     n = int(minutes * 60 / dt) + 1
     fresh = cabin.fresh_max * (1 - recirculated)
     loss = cabin.wall_loss + RHO_CP * fresh
     air, inn, co2, w, heat = (np.empty(n) for _ in range(5))
-    air[0] = inn[0] = outside
+    air[0] = inn[0] = outside if start is None else start
     co2[0], w[0], heat[0] = CO2_OUTSIDE, OUTSIDE_RH * saturation(outside), 0
     integral = 0.0
     flow = fresh * 1.2e-3 / AIR_KG  # air changes per second

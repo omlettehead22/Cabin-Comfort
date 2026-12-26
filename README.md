@@ -1,6 +1,6 @@
 # What does comfort in a car cabin cost?
 
-A rebuild of my 2024 undergraduate thesis. **Work in progress: v0.5.** Built with AI assistance.
+A rebuild of my 2024 undergraduate thesis. **Work in progress: v0.6.** Built with AI assistance.
 
 ## Results so far
 | Question | Answer | How solid |
@@ -8,14 +8,41 @@ A rebuild of my 2024 undergraduate thesis. **Work in progress: v0.5.** Built wit
 | Heat needed to keep a BMW i3 warm | about 75 W per degree (40-97) | measured on 12 trips; second i3 roughly agrees |
 | Winter saving from recirculation, driver alone, 0 C | about 38% (0-63%) | calculated |
 | Summer saving, driver alone, 35 C and sunny | about 33% (0-58%) | calculated; load checked against one lab test |
+| City range at 0 C, driver alone | 119 miles with climate off, 77 on fresh air, 89 recirculating | calculated from measured battery and driving energy |
 | When recirculation backfires | below about 23 C outside, when cooling | calculated |
 | Predicting cabin temperature over a trip | works from cold, not from warm | tested, two versions failed |
 
-Savings hold CO2 at or below 1000 ppm. Updates: [progress log](PROGRESS.md).
+Savings hold CO2 at or below 1000 ppm. See the [roadmap](ROADMAP.md) for where this is going and how to find things, and the
+[progress log](PROGRESS.md) for updates.
 
 ## Why rebuild it
 The original model had reversed heating/cooling signs, a "PMV" that was a straight line on temperature,
 and a recirculation saving that compared two different controllers. Its results should not be used.
+
+## v0.6: driving range and comfort
+![v0.6](figures/v0.6.png)
+
+| Settled, driver alone | Climate power | City range | Highway range |
+|---|---|---|---|
+| Climate off | 0 W | 119 miles | 100 miles |
+| 0 C, fresh air | 1650 W | 77 | 84 |
+| 0 C, 72% recirculated | 1030 W | 89 | 89 |
+| 35 C and sunny, fresh air | 911 W | 91 | 91 |
+| 35 C and sunny, 72% recirculated | 607 W | 99 | 93 |
+
+Climate costs more range in town because the car spends longer on each mile. At 0 C, each degree on the thermostat
+costs about 1.3 city miles. Recirculating barely changes comfort (PMV -0.60 to -0.56 at 22 C).
+
+| Pass mark ([set beforehand](docs/v0.6-test.md)) | Result |
+|---|---|
+| F1: heater energy per real trip, median error 20% or less | 16%, **pass** |
+| F2: total over 23 cold trips within 10% | 12% too low, **fail** |
+| F3: city energy per mile within 15% of Argonne at three cold temperatures | -5%, -16%, -25%, **fail** |
+| F4: comfort formula matches the ISO 7730 table | **pass** |
+
+**So real winter range is worse than shown**, increasingly so below about -5 C. In Argonne's city cycle, climate explains
+about all of the extra energy at +2 C, 84% at -7 C and 74% at -18 C; the rest is likely cold tyres, battery and denser air.
+PMV was designed for steady rooms, so comfort here is an estimate. No passengers were asked.
 
 ## v0.5: summer cooling
 ![v0.5](figures/v0.5.png)
@@ -155,4 +182,4 @@ Details: [docs/v0.1-explained.md](docs/v0.1-explained.md), [figure](figures/v0.1
 4. `pip install -r requirements.txt`
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
-   `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`
+   `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`

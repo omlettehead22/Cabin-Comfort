@@ -2,8 +2,13 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
-## v0.6, in progress: range and comfort
-- 26 Dec 2026: [test written](docs/v0.6-test.md) before any result was computed.
+## v0.6, 26 Dec 2026: range and comfort
+- [Test](docs/v0.6-test.md) committed first; two of four marks passed. Heater energy per trip within 16%, but the total
+  is 12% low, and range losses are underestimated below about -5 C.
+- At 0 C, city range falls from 119 to 77 miles. Recirculation gives 12 back with almost no change in comfort.
+- Added the [roadmap](ROADMAP.md).
+
+**Next: v0.7**, a one-page calculator. Then v1.0, the final report.
 
 ## v0.5, 26 Dec 2026: summer cooling
 - [Test](docs/v0.5-test.md) committed first. Predicted 827 W of cooling power, measured 651 W in a hot lab: two of
