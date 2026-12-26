@@ -2,6 +2,9 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.5, in progress: summer cooling
+- 26 Dec 2026: [test written](docs/v0.5-test.md) before any result was computed.
+
 ## v0.4, 26 Dec 2026: recirculation in winter
 - Same controller, weather and car, changing only the air setting: about 38% less heating power for a driver
   alone at 0 C with CO2 at 1000 ppm, 23% with two people, none with four. Calculated, range 0-63%.
