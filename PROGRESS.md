@@ -7,7 +7,9 @@ Newest first. Each version has its test written before the result, and failures 
   fogging, with the uncertainty beside the answer. All three [checks](docs/v0.7-test.md) passed.
 - README rewritten around the results; version detail moved to [its own page](docs/results-by-version.md).
 
-**Next: v1.0**, the final report and two-minute explanation, then the repo goes public.
+**Next: v1.0**, the final report and two-minute explanation.
+
+26 Dec 2026: [roadmap](ROADMAP.md) extended past v1.0, towards a model checker for cabin engineers.
 
 ## v0.6, 26 Dec 2026: range and comfort
 - [Test](docs/v0.6-test.md) committed first; two of four marks passed. Heater energy per trip within 16%, but the total

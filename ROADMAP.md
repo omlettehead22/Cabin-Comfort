@@ -9,9 +9,8 @@ flowchart LR
   C --> D["v0.6<br/>Range and comfort"]
   D --> E["v0.7<br/>Try-it-yourself calculator<br/><b>we are here</b>"]
   E --> F["v1.0<br/>Final report, repo public"]
-  F -.-> G["Preheat while plugged in"]
-  F -.-> H["Share cooling with the battery"]
-  F -.-> I["Measure a real car"]
+  F --> G["v1.1 to v1.3<br/>Better data, second car"]
+  G --> H["v2.0<br/>Model checker for<br/>cabin engineers"]
 ```
 
 ## Where it stands
@@ -29,14 +28,23 @@ flowchart LR
 - **v1.0, final report.** One short write-up, a two-minute spoken summary, then make the repo public.
   It goes public only when the author can explain the main results without notes.
 
-## Where it could go after v1.0
-| Direction | Why | Builds on |
-|---|---|---|
-| **1. Preheat while plugged in** (recommended) | Warm the car on cheap mains power, not the battery, and save range | [Agile-Flex-Optimiser](https://github.com/omlettehead22/Agile-Flex-Optimiser) |
-| 2. Cabin and battery sharing one cooling system | On hot days both want the same compressor | [PackTherm](https://github.com/omlettehead22/PackTherm) |
-| 3. Measure a real car | A CO2, humidity and temperature logger would settle the largest unknown: how much heat leaves with the air | needs a car and a logger |
+## After v1.0: a tool for cabin engineers (proposed)
+**For:** engineers building cabin recirculation and comfort models, starting with small EV and HVAC suppliers, start-ups
+and university teams. **Job:** find out how accurate their model is on real cars, and where it goes wrong.
 
-Pick one, not all three.
+It does not compete with full simulation suites. It sits beside them: bring your model's predictions, get them scored.
+
+| Version | What it adds | Done when |
+|---|---|---|
+| v1.1 | Fresh-air and recirculation measurements from published tests | the 0-63% saving range is clearly narrower, or we know it cannot be |
+| v1.2 | A second car, and the known errors fixed (heater water loop, cold-weather losses) | heater energy within 10% on trips not used for fitting |
+| v1.3 | Prototype checker: upload predictions as CSV, get errors by condition beside our reference model | three engineers have tried it on their own model |
+| v2.0 | First product version, shaped by what those engineers said | someone uses it twice without being asked |
+
+**Stop or rethink if** nobody in ten conversations has this problem, or no usable airflow data can be found or measured.
+
+**Open points:** licence (none chosen, all rights reserved), and whether each dataset may be used commercially.
+PackTherm comes first; this is a side project.
 
 ## Finding your way around
 | If you want... | Open |
