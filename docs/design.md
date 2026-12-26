@@ -28,7 +28,8 @@ Question: **what does cabin comfort cost in energy, and what does recirculation 
 | C. 3D airflow (CFD) | Slow and hard to validate |
 
 ## Stages
-Released as versions: v0.1 = stage 1, v0.2 = stage 2, v0.3 = the warm-start attempt.
+Released as versions: v0.1 = stage 1, v0.2 = stage 2, v0.3 = the warm-start attempt,
+v0.4 = winter recirculation (stages 3 and 4), v0.5 = summer cooling. Next: v0.6 = comfort and range (stage 5).
 
 Each ends with the author explaining it back before the next starts.
 

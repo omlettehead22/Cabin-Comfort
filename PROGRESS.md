@@ -2,8 +2,13 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
-## v0.5, in progress: summer cooling
-- 26 Dec 2026: [test written](docs/v0.5-test.md) before any result was computed.
+## v0.5, 26 Dec 2026: summer cooling
+- [Test](docs/v0.5-test.md) committed first. Predicted 827 W of cooling power, measured 651 W in a hot lab: two of
+  three marks passed. The failed one suggests the model leans too heavily on fresh air.
+- Recirculation saves about 33% on a hot sunny day for a driver alone, most in humid weather (45%), and backfires
+  below about 23 C. Calculated, wide ranges.
+
+**Next: v0.6**, comfort calculated properly (PMV) and energy turned into driving range.
 
 ## v0.4, 26 Dec 2026: recirculation in winter
 - Same controller, weather and car, changing only the air setting: about 38% less heating power for a driver

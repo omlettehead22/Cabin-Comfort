@@ -1,10 +1,47 @@
 # What does comfort in a car cabin cost?
 
-A rebuild of my 2024 undergraduate thesis. **Work in progress: v0.4.** Built with AI assistance.
+A rebuild of my 2024 undergraduate thesis. **Work in progress: v0.5.** Built with AI assistance.
+
+## Results so far
+| Question | Answer | How solid |
+|---|---|---|
+| Heat needed to keep a BMW i3 warm | about 75 W per degree (40-97) | measured on 12 trips; second i3 roughly agrees |
+| Winter saving from recirculation, driver alone, 0 C | about 38% (0-63%) | calculated |
+| Summer saving, driver alone, 35 C and sunny | about 33% (0-58%) | calculated; load checked against one lab test |
+| When recirculation backfires | below about 23 C outside, when cooling | calculated |
+| Predicting cabin temperature over a trip | works from cold, not from warm | tested, two versions failed |
+
+Savings hold CO2 at or below 1000 ppm. Updates: [progress log](PROGRESS.md).
 
 ## Why rebuild it
 The original model had reversed heating/cooling signs, a "PMV" that was a straight line on temperature,
 and a recirculation saving that compared two different controllers. Its results should not be used.
+
+## v0.5: summer cooling
+![v0.5](figures/v0.5.png)
+
+**Check against a real car.** In Argonne's hot lab (33 C while stopped, 850 W/m2 of sun lamps) the i3 used 651 W
+for climate. The model, with nothing fitted to summer data, said 827 W (342-1710).
+[The test was committed before the result](docs/v0.5-test.md).
+
+| Pass mark | Result |
+|---|---|
+| E1: measured value inside the predicted range | **pass**, though the range is wide |
+| E2: within 30% of the central prediction | **pass**, measured is 21% lower |
+| E3: at 40 C, sun, fresh air and walls each 20-47% of the load | **fail**: 26%, 52%, 20% |
+
+E3 compares with a published cabin model that gets about a third each. Ours leans more on fresh air, so **the
+recirculation savings below may be too high.**
+
+| Weather | Saving, driver alone | Two people | Range, driver alone |
+|---|---|---|---|
+| Mild, 26 C, 50% humidity | 21% | 12% | 0-43% |
+| Humid, 32 C, 75% | 45% | 27% | 0-68% |
+| Hot, 35 C, 45% | 33% | 20% | 0-58% |
+| Hot and dry, 42 C, 20% | 26% | 16% | 0-51% |
+
+Humid weather gains most, because drying fresh air takes more energy than cooling it. Assumes the car is cooling
+the cabin only; if the battery shares the compressor, the measured 651 W includes that.
 
 ## v0.4: what does recirculating cabin air save in winter?
 **About 38% of heating power for a driver alone, 23% with two people, and nothing with four**, if CO2 is to stay
@@ -118,4 +155,4 @@ Details: [docs/v0.1-explained.md](docs/v0.1-explained.md), [figure](figures/v0.1
 4. `pip install -r requirements.txt`
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
-   `python argonne_check.py`, `python v0_4.py`
+   `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`
