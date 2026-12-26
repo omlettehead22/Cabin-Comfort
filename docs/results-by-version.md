@@ -2,6 +2,10 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.7: calculator
+The same models in a web page. It matches the Python code on 600 random settings and reproduces the README range table.
+[Checks](v0.7-test.md).
+
 ## v0.6: driving range and comfort
 ![v0.6](../figures/v0.6.png)
 

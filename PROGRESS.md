@@ -2,9 +2,12 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
-## v0.7, in progress: calculator
-- 26 Dec 2026: README rewritten around the results; version detail moved to its own page.
-- [Checks written](docs/v0.7-test.md) before building.
+## v0.7, 26 Dec 2026: calculator
+- [One web page](calculator/index.html): pick weather, people, air setting and thermostat; see range, CO2, comfort and
+  fogging, with the uncertainty beside the answer. All three [checks](docs/v0.7-test.md) passed.
+- README rewritten around the results; version detail moved to [its own page](docs/results-by-version.md).
+
+**Next: v1.0**, the final report and two-minute explanation, then the repo goes public.
 
 ## v0.6, 26 Dec 2026: range and comfort
 - [Test](docs/v0.6-test.md) committed first; two of four marks passed. Heater energy per trip within 16%, but the total

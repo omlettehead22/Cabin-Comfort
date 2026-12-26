@@ -8,6 +8,8 @@ Built with AI assistance.
 
 ![Range and comfort](figures/v0.6.png)
 
+**Try it:** download [calculator/index.html](calculator/index.html) and open it in a browser. No installation.
+
 ## Results
 
 **Driving range, driver alone, cabin already warm or cool**
@@ -58,6 +60,7 @@ The original model had reversed heating/cooling signs, a "PMV" that was a straig
 and a recirculation saving (44%) that compared two different controllers. Its results should not be used.
 
 ## Find your way around
+- [Calculator](calculator/index.html): try your own weather, passengers and air setting
 - [Roadmap](ROADMAP.md): where this is going, and a guide to the files
 - [Results by version](docs/results-by-version.md): every check in detail
 - [Progress log](PROGRESS.md): what changed and when

@@ -6,8 +6,8 @@
 flowchart LR
   A["v0.1 to v0.3<br/>Predict cabin temperature<br/><i>works from cold only</i>"] --> B["v0.4<br/>Winter recirculation"]
   B --> C["v0.5<br/>Summer cooling"]
-  C --> D["v0.6<br/>Range and comfort<br/><b>we are here</b>"]
-  D --> E["v0.7<br/>Try-it-yourself calculator"]
+  C --> D["v0.6<br/>Range and comfort"]
+  D --> E["v0.7<br/>Try-it-yourself calculator<br/><b>we are here</b>"]
   E --> F["v1.0<br/>Final report, repo public"]
   F -.-> G["Preheat while plugged in"]
   F -.-> H["Share cooling with the battery"]
@@ -23,9 +23,9 @@ flowchart LR
 | v0.4 | What does recirculation save in winter? | About 38% for a driver alone (0-63%) |
 | v0.5 | And in summer? | About 33% on a hot day (0-58%); 2 of 3 checks passed |
 | v0.6 | What is that in miles and comfort? | 0 C cuts city range from 119 to 77 miles; recirculation returns 12 |
+| v0.7 | Can anyone try it? | Yes, a one-page calculator that matches the Python model |
 
 ## Left to finish
-- **v0.7, calculator.** One page: choose weather, people and air setting; see power, range, CO2 and comfort.
 - **v1.0, final report.** One short write-up, a two-minute spoken summary, then make the repo public.
   It goes public only when the author can explain the main results without notes.
 
@@ -41,6 +41,7 @@ Pick one, not all three.
 ## Finding your way around
 | If you want... | Open |
 |---|---|
+| To try your own settings | [calculator/index.html](calculator/index.html) |
 | The answers | [README.md](README.md) |
 | Every check, version by version | [docs/results-by-version.md](docs/results-by-version.md) |
 | What changed and when | [PROGRESS.md](PROGRESS.md) |
