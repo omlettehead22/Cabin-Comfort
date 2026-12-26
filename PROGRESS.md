@@ -1,0 +1,20 @@
+# Progress log
+
+Newest first. Each version has its test written before the result, and failures stay in.
+
+## v0.4, 26 Dec 2026: recirculation in winter
+- Same controller, weather and car, changing only the air setting: about 38% less heating power for a driver
+  alone at 0 C with CO2 at 1000 ppm, 23% with two people, none with four. Calculated, range 0-63%.
+- Heat loss checked against a second BMW i3 (Argonne lab). Roughly consistent.
+
+## v0.3, 26 Dec 2026: warm starts. Failed its test
+- Estimating how warm the seats are at the start helped a little (3.12 to 2.58 C), not enough (1.5 C).
+- Found that the heat needed to stay warm varies from 40 to 97 W per C between trips.
+
+## v0.2, 23 Dec 2026: cabin split into parts. Failed its test
+- 1.99 C typical error on unseen trips against a 1.5 C mark. Usually good from cold, too hot if already warm.
+
+## v0.1, 15 Dec 2026: one temperature, parked car
+- One temperature is not enough: the fitted time constant moved between 76 and 176 minutes.
+
+Versions up to v0.4 were built before this repository existed, so they arrive in one commit.
