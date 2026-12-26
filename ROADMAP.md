@@ -42,6 +42,7 @@ Pick one, not all three.
 | If you want... | Open |
 |---|---|
 | The answers | [README.md](README.md) |
+| Every check, version by version | [docs/results-by-version.md](docs/results-by-version.md) |
 | What changed and when | [PROGRESS.md](PROGRESS.md) |
 | Any version in plain words | `docs/v0.X-explained.md`, starting with [v0.4](docs/v0.4-explained.md) |
 | The pass marks and whether they were met | `docs/v0.X-test.md` |
