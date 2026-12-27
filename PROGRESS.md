@@ -2,8 +2,13 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
-## v0.9, in progress: cars with a thermometer inside
-- 27 Dec 2026: Leaf Plus and Bolt data found, with cabin temperature and separate heater and cooling meters. [Test](docs/v0.9-test.md) written first.
+## v0.9 and v0.9.1, 27 Dec 2026: cars with a thermometer inside. Failed all five checks, but explained why
+- [Test](docs/v0.9-test.md) committed before opening the 2019 Leaf Plus and 2020 Bolt data. All five marks missed.
+- **Cause:** an hour after a cold start, cars are still soaking up heat. Fully warm, both need 79-83 W per degree in town, close to our 75.
+  This corrects v0.8, which blamed the difference on the cars.
+- **v0.9.1:** a new warm-up model predicts the Bolt at a temperature it was not fitted to within about 2 C (old model: 22 C out). It does not
+  transfer between cars (4-5 C).
+- Heat-pump figures confirmed on a real car. Sun and recirculation are still open. [In plain words](docs/v0.9-explained.md).
 
 ## v0.8.1 to v0.8.3, 27 Dec 2026: tidying up before v0.9
 - **v0.8.1, mistakes fixed.** Winter heating ignored the body heat of extra passengers, which summer counted: with two people the saving

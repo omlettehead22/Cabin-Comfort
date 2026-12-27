@@ -2,7 +2,8 @@
 
 **Data used**
 - Argonne National Laboratory, Downloadable Dynamometer Database: 2014 BMW i3, 2013 Nissan Leaf SV, 2013 Ford Focus
-  Electric, 2015 Chevrolet Spark EV, 2015 Mercedes-Benz B-Class Electric, 2015 Volkswagen e-Golf, 2015 Kia Soul EV.
+  Electric, 2015 Chevrolet Spark EV, 2015 Mercedes-Benz B-Class Electric, 2015 Volkswagen e-Golf, 2015 Kia Soul EV,
+  2019 Nissan Leaf Plus, 2020 Chevrolet Bolt.
   http://www.transportation.anl.gov/D3/. Generated at the Advanced Powertrain Research Facility under the funding and
   guidance of the U.S. Department of Energy.
 - Steinstraeter, Buberger, Trifonov, TU Munich. BMW i3 driving and heating data. CC BY 4.0. doi:10.21227/6jr9-5235

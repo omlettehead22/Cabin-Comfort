@@ -3,7 +3,7 @@
 **At 0 C, heating a small electric car can cut its city range from about 119 miles to 77 with a plain electric heater, or 97 with a
 heat pump. Reusing cabin air gives back about 12 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against seven real electric cars. **Work in progress: v0.8.3 done, v0.9 next.**
+A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.1 done, v1.0 next.**
 Built with AI assistance.
 
 ![Range and comfort](figures/v0.6.png)
@@ -41,13 +41,16 @@ cars measured in the heat saved about half of what this model gives for them. [T
 
 ![Published savings beside ours](figures/v0.8.3.png)
 
-**One car does not speak for the others**
+**A car takes well over an hour to warm through**
 
-![Seven cars](figures/v0.8.png)
+![Two cars with a cabin thermometer](figures/v0.9.png)
 
-At -7 C, seven electric cars used from 29 to 112 W of electricity per degree of heating: 29-60 W with a heat pump, 89-112 W
-with a plain heater. Our heating figure fits only one of the six new cars within 25%, and choosing the heater type helps only a
-little. Cooling power was within 27% for all six. [In plain words](docs/v0.8-explained.md).
+An hour after a cold start, seats and body are still soaking up heat, so heating costs more than the table above. Fully warm, two cars we had not
+used before needed 79-83 W per degree in town, close to the 75 W we use. A new warm-up model, fitted to one cold test, predicts the same car in
+other weather to about 2 C, but does not transfer to a different car. [In plain words](docs/v0.9-explained.md).
+
+**Heat pumps use far less electricity, except in deep cold.** At -7 C, five heat-pump cars used 29-72 W per degree and four with plain heaters 88-112 W, all
+about an hour in. At -18 C the one we could check switched its heat pump off. [Seven earlier cars](docs/v0.8-explained.md).
 
 **Also found**
 - Staying warm takes about 75 W for each degree above outside, and anywhere from 40 to 97 W between trips.
@@ -66,6 +69,9 @@ little. Cooling power was within 27% for all six. [In plain words](docs/v0.8-exp
 | Split of summer heat against a published model | 20-47% each | fresh air 52%, **fail** |
 | Heating power of six other cars, from the i3 figure | four within 25% | one, **fail** |
 | Heating power of a car not seen before | within 20% | 47% out, **fail** |
+| Heating power, two cars with cabin thermometers | three quarters within 25% | 2 of 4, **fail**; 4 of 4 later the same day, not scored |
+| Cabin temperature on a cold start, old model | 3 C or less | 13-22 C, **fail** |
+| Cooling power, the same two cars | three quarters within 30% | 2 of 3, **fail** |
 | Cooling power of six other cars | four within 30% | all six, **pass**, but it barely tells cars apart |
 | Heat loss of a second BMW i3 | within 25% | **withdrawn**: that car very probably has a heat pump |
 | Cabin temperature over a trip, v0.2 | 1.5 C or less | 1.99 C, **fail** |
@@ -86,7 +92,7 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 - [Progress log](PROGRESS.md): what changed and when
 - Plain-English explanations: [v0.4 recirculation](docs/v0.4-explained.md), [v0.5 summer](docs/v0.5-explained.md),
   [v0.6 range and comfort](docs/v0.6-explained.md), [v0.8 seven cars](docs/v0.8-explained.md),
-  [v0.8.3 other people's models](docs/v0.8.3-explained.md)
+  [v0.8.3 other people's models](docs/v0.8.3-explained.md), [v0.9 cabin thermometers](docs/v0.9-explained.md)
 - [Heater types](docs/heaters.md)
 - [References](docs/references.md)
 
@@ -100,8 +106,10 @@ and a recirculation saving (44%) that compared two different controllers. Its re
    Department of Energy (DOE).
    For v0.8, put the `Test Data.txt` files of each car's archive in `data/argonne_cars/`, one folder each: `i3`, `leaf13`,
    `focus`, `spark`, `bclass`, `egolf`, `soul`.
+   For v0.9, put the 2 Hz climate columns of the 2019 Leaf Plus and 2020 Bolt "Extended Datasets" in `data/v09/leaf/` and `data/v09/bolt/`
+   (made with `tools/pull_climate_columns.ps1` from the original downloads).
 4. `pip install -r requirements.txt`
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`

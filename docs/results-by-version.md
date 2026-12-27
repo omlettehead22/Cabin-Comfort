@@ -2,6 +2,19 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.9: two cars with a cabin thermometer (failed all five checks)
+![v0.9](../figures/v0.9.png)
+
+| Check | Result |
+|---|---|
+| Cabin within 2 C of the setting | 4 of 7, **fail** |
+| Heating power within 25% | 2 of 4, **fail** (later the same day, not scored: 4 of 4) |
+| Cooling power within 30% | 2 of 3, **fail** |
+| Sun opening 0.7-1.5 m2 | 2.1, **fail** |
+| Cabin temperature on a cold start within 3 C | 13-22 C, **fail** (v0.9.1, same car in other weather: about 2 C) |
+
+[In plain words](v0.9-explained.md), [test](v0.9-test.md).
+
 ## v0.8.1 to v0.8.3: fixes, heater choice and published savings
 | Update | What changed |
 |---|---|

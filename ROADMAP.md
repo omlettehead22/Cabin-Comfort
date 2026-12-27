@@ -7,8 +7,8 @@ flowchart LR
   A["v0.1 to v0.3<br/>Predict cabin temperature<br/><i>works from cold only</i>"] --> B["v0.4 to v0.6<br/>Recirculation, summer,<br/>range and comfort"]
   B --> C["v0.7<br/>Calculator"]
   C --> D["v0.8<br/>Six more cars<br/><i>heating differs by heater type</i>"]
-  D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><b>next</b>"]
-  E --> F["v1.0<br/>Working model checker"]
+  D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><i>cars take over an hour to warm</i>"]
+  E --> F["v1.0<br/>Working model checker<br/><b>next</b>"]
   F --> G["Show it to engineers"]
 ```
 
@@ -25,6 +25,8 @@ flowchart LR
 | v0.8 | Do the numbers hold for other cars? | Heating no (2 of 3 checks failed), cooling roughly |
 | v0.8.2 | Does knowing the heater type help? | A little: typical error 33% to 28% |
 | v0.8.3 | Do published studies agree on savings? | Winter yes (26-48%, ours 38%), summer no: two cars saved half as much |
+| v0.9 | Do cars with a cabin thermometer agree? | All five checks failed. Cause: cars were not warm after an hour. Fully warm, 79-83 W per degree against our 75 |
+| v0.9.1 | Can warm-up be predicted? | Yes for the same car in other weather (about 2 C), no for a different car (4-5 C) |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -32,16 +34,15 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 
 | Version | What it adds | Done when |
 |---|---|---|
-| v0.9 | Newer Argonne tests (Leaf Plus, Bolt, Model 3), where cabin temperature was measured | cabin temperature and heating power are checked on at least two more cars, with heat pumps and plain heaters modelled separately |
-| v0.9 also | Summer savings | the model's fresh-air share in summer is reworked and tested on cars not yet used |
 | v1.0 | Working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
+| Alongside | Summer savings and recirculation | tested against data that records the fresh or recirculated setting. Not found yet |
 | After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
-The written report is on hold until v0.9. Nobody is approached until v1.0 works.
+The written report is on hold; say when you want it. Nobody is approached until v1.0 works.
 
 **We said we would rethink if v0.8 showed cars differ too much to predict. It did, for heating.** So the tool will not offer one
-average car. It will ask for the heater type and compare a model with similar cars. If v0.9 shows cars with the same heater
-still cannot be predicted, the tool becomes a library of measured cars to compare against, not a predictor.
+average car. It will ask for the heater type and compare a model with similar cars. v0.9 adds a second rule:
+ask for one warm-up test of the user's own car, because a fitted warm-up model does not transfer between cars.
 
 **Rethink again if** no usable airflow data can be found or measured: the recirculation saving stays unproven without it.
 **Open points:** licence (none chosen, all rights reserved), and whether each dataset may be used commercially.
@@ -60,6 +61,6 @@ PackTherm comes first; this is a side project.
 | The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
 | Which heater does what | [docs/heaters.md](docs/heaters.md) |
-| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py` |
-| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py` |
+| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py` |
+| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py`, `instrumented.py` and `warmup.py` (v0.9) |
 | Checks on the code | `tests/` |
