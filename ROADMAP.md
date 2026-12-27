@@ -6,8 +6,8 @@
 flowchart LR
   A["v0.1 to v0.3<br/>Predict cabin temperature<br/><i>works from cold only</i>"] --> B["v0.4 to v0.6<br/>Recirculation, summer,<br/>range and comfort"]
   B --> C["v0.7<br/>Calculator"]
-  C --> D["v0.8<br/>Six more cars<br/><b>we are here</b>"]
-  D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature"]
+  C --> D["v0.8<br/>Six more cars<br/><i>heating differs by heater type</i>"]
+  D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><b>next</b>"]
   E --> F["v1.0<br/>Working model checker"]
   F --> G["Show it to engineers"]
 ```
@@ -22,6 +22,7 @@ flowchart LR
 | v0.5 | And in summer? | About 33% on a hot day (0-58%); 2 of 3 checks passed |
 | v0.6 | What is that in miles and comfort? | 0 C cuts city range from 119 to 77 miles; recirculation returns 12 |
 | v0.7 | Can anyone try it? | Yes, a one-page calculator that matches the Python model |
+| v0.8 | Do the numbers hold for other cars? | Heating no (2 of 3 checks failed), cooling roughly |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -29,14 +30,17 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 
 | Version | What it adds | Done when |
 |---|---|---|
-| v0.8 | Heat loss and cooling power for six more electric cars | a car the model has not seen is predicted within 20% |
-| v0.9 | Newer Argonne tests (Leaf Plus, Bolt, Model 3), where cabin temperature was measured | cabin temperature and heating power are checked on at least two more cars |
+| v0.9 | Newer Argonne tests (Leaf Plus, Bolt, Model 3), where cabin temperature was measured | cabin temperature and heating power are checked on at least two more cars, with heat pumps and plain heaters modelled separately |
 | v1.0 | Working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
 | After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
 The written report is on hold until v0.9. Nobody is approached until v1.0 works.
 
-**Rethink if** v0.8 shows cars differ too much to predict, or no usable airflow data can be found or measured.
+**We said we would rethink if v0.8 showed cars differ too much to predict. It did, for heating.** So the tool will not offer one
+average car. It will ask for the heater type and compare a model with similar cars. If v0.9 shows cars with the same heater
+still cannot be predicted, the tool becomes a library of measured cars to compare against, not a predictor.
+
+**Rethink again if** no usable airflow data can be found or measured: the recirculation saving stays unproven without it.
 **Open points:** licence (none chosen, all rights reserved), and whether each dataset may be used commercially.
 PackTherm comes first; this is a side project.
 
@@ -50,7 +54,8 @@ PackTherm comes first; this is a side project.
 | Any version in plain words | `docs/v0.X-explained.md`, starting with [v0.4](docs/v0.4-explained.md) |
 | The pass marks and whether they were met | `docs/v0.X-test.md` |
 | The original plan and data sources | [docs/design.md](docs/design.md) |
+| The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
-| To rerun a version | `v0_1.py` to `v0_6.py` |
-| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py` |
+| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py` |
+| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars) |
 | Checks on the code | `tests/` |

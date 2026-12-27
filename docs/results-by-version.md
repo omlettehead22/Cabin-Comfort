@@ -2,6 +2,18 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.8: six more cars (failed two of three checks)
+![v0.8](../figures/v0.8.png)
+
+| Check | Result |
+|---|---|
+| The i3's 75 W per C within 25% for four of six new cars | one of six, **fail** |
+| Predict an unseen car within 20% | median 47%, worst 160%, **fail** |
+| Cooling power within 30% for four of six | six of six, **pass** |
+
+At -7 C: heat-pump cars 29-60 W of electricity per degree, plain electric heaters 89-112 W.
+[In plain words](v0.8-explained.md), [test](v0.8-test.md).
+
 ## v0.7: calculator
 The same models in a web page. It matches the Python code on 600 random settings and reproduces the README range table.
 [Checks](v0.7-test.md).
@@ -26,6 +38,8 @@ costs about 1.3 city miles. Recirculating barely changes comfort (PMV -0.60 to -
 | F2: total over 23 cold trips within 10% | 12% too low, **fail** |
 | F3: city energy per mile within 15% of Argonne at three cold temperatures | -5%, -16%, -25%, **fail** |
 | F4: comfort formula matches the ISO 7730 table | **pass** |
+
+*(Added in v0.8: the lab car very probably has a heat pump, so a plain-heater car would likely miss by more.)*
 
 **So real winter range is worse than shown**, increasingly so below about -5 C. In Argonne's city cycle, climate explains
 about all of the extra energy at +2 C, 84% at -7 C and 74% at -18 C; the rest is likely cold tyres, battery and denser air.
@@ -85,6 +99,9 @@ CO2 18.75 L/h per person (published cabin studies), water 50 g/h per person, 80%
 transfer, no air leaks. The heater's water loop is left out, so warm-up speed is not reported.
 
 ### Second car check
+**Withdrawn in v0.8:** US battery-only i3s came with a heat pump, so this measures electricity, not heat, and cannot confirm
+the figure below.
+
 Climate power of an Argonne-tested 2014 i3, taken from battery power while stopped (`argonne_check.py`).
 [Test written first](v0.4-test.md).
 

@@ -1,17 +1,26 @@
 # What does comfort in a car cabin cost?
 
-**At 0 C, heating a small electric car cuts its city range from about 119 to 77 miles. Reusing cabin air instead of
+**At 0 C, heating a BMW i3 with a plain electric heater cuts its city range from about 119 to 77 miles. Reusing cabin air instead of
 heating fresh air gives up to about 12 of those miles back.** For a driver alone; calculated, and measurements on another car suggest the
 real gain is smaller.
 
-A rebuild of my 2024 undergraduate thesis, checked against real BMW i3 data. **Work in progress: v0.8.**
+A rebuild of my 2024 undergraduate thesis, checked against seven real electric cars. **Work in progress: v0.8 done, v0.9 next.**
 Built with AI assistance.
 
 ![Range and comfort](figures/v0.6.png)
 
 **Try it:** download [calculator/index.html](calculator/index.html) and open it in a browser. No installation.
 
+## Newest finding: one car does not speak for the others (v0.8)
+![Seven cars](figures/v0.8.png)
+
+At -7 C, seven electric cars used from 29 to 112 W of electricity per degree of heating. Heat-pump cars used 29-60 W, plain
+electric heaters 89-112 W. Our 75 W fits only one of the six new cars within 25%. As a rough guide, the 77 miles below would
+be about 67 with these cars' typical plain heater and 90 with a typical heat pump. Cooling power was within 27% for all six.
+[In plain words](docs/v0.8-explained.md).
+
 ## Results
+These are for one car: a BMW i3 with a plain electric heater.
 
 **Driving range, driver alone, cabin already warm or cool**
 
@@ -35,7 +44,7 @@ Built with AI assistance.
 
 **These are probably too high.** A 2022 study measured a parked Nissan Leaf and found recirculation saved 25-30% of
 heating energy and 20% of cooling energy, where this model would say about 47% and 39%. One run per mode, in different
-conditions, so not a direct test. Checking against more cars is [the current work](docs/v0.8-test.md).
+conditions, so not a direct test. The seven-car data does not record airflow, so it could not settle this.
 
 **Also found**
 - Staying warm takes about 75 W for each degree above outside, and anywhere from 40 to 97 W between trips.
@@ -52,7 +61,10 @@ conditions, so not a direct test. Checking against more cars is [the current wor
 | City energy use in a cold lab, +2, -7 and -18 C | within 15% | -5%, -16%, -25%, **fail** |
 | Cooling power in a hot lab | within 30% | predicted 827 W, measured 651 W, **pass** |
 | Split of summer heat against a published model | 20-47% each | fresh air 52%, **fail** |
-| Heat loss of a second BMW i3 | within 25% | **pass**, but helped by re-warming after pauses |
+| Heating power of six other cars, from the i3 figure | four within 25% | one, **fail** |
+| Heating power of a car not seen before | within 20% | 47% out, **fail** |
+| Cooling power of six other cars | four within 30% | all six, **pass**, but it barely tells cars apart |
+| Heat loss of a second BMW i3 | within 25% | **withdrawn**: that car very probably has a heat pump |
 | Cabin temperature over a trip, v0.2 | 1.5 C or less | 1.99 C, **fail** |
 | Warm-start fix, v0.3 | 1.5 C or less | 2.58 C, **fail** |
 
@@ -70,7 +82,8 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 - [Results by version](docs/results-by-version.md): every check in detail
 - [Progress log](PROGRESS.md): what changed and when
 - Plain-English explanations: [v0.4 recirculation](docs/v0.4-explained.md), [v0.5 summer](docs/v0.5-explained.md),
-  [v0.6 range and comfort](docs/v0.6-explained.md)
+  [v0.6 range and comfort](docs/v0.6-explained.md), [v0.8 seven cars](docs/v0.8-explained.md)
+- [References](docs/references.md)
 
 ## Run it
 1. BMW i3 trips (Steinstraeter, Buberger, Trifonov, TU Munich, CC BY 4.0, doi:10.21227/6jr9-5235):
@@ -80,7 +93,10 @@ and a recirculation saving (44%) that compared two different controllers. Its re
    Dynamometer Database (http://www.transportation.anl.gov/D3/) and was generated at the Advanced Powertrain
    Research Facility (APRF) at Argonne National Laboratory under the funding and guidance of the U.S.
    Department of Energy (DOE).
+   For v0.8, put the `Test Data.txt` files of each car's archive in `data/argonne_cars/`, one folder each: `i3`, `leaf13`,
+   `focus`, `spark`, `bclass`, `egolf`, `soul`.
 4. `pip install -r requirements.txt`
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
-   `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`
+   `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
+   `python v0_8.py`, `python v0_8_crosscheck.py`
