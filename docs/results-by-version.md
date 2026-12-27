@@ -2,6 +2,15 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.9.2: open issues (failed all three checks)
+| Check | Result |
+|---|---|
+| Warm-up stores from one car used on another | 42% typical error, **fail** |
+| Heat loss at 48 mph used at 65 mph | 7-20% low, **fail** |
+| Two cars agree on the sun | 2.05 and 0.11 m2, **fail** |
+
+What was fixed, corrected and left open: [v0.9.2 test](v0.9.2-test.md).
+
 ## v0.9: two cars with a cabin thermometer (failed all five checks)
 ![v0.9](../figures/v0.9.png)
 

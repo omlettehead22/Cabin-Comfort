@@ -29,3 +29,23 @@ def fit(t, outside, heat, cabin):
 
 def typical_error(p, t, outside, heat, cabin):
     return float(np.sqrt(np.mean((cabin_air(p, t, outside, heat, cabin[0]) - cabin) ** 2)))
+
+
+def drive(p, outside, minutes, target=22., start=None, dt=5.0, loss=LOSS, heater_max=5500.):
+    """Heater power (W) and cabin air (C) from a start, holding a thermostat. Same controller for every air setting."""
+    n = int(minutes * 60 / dt) + 1
+    C, ua, Cw, hw = p
+    inverse = np.linalg.inv(np.array([[AIR / dt + loss + ua + hw, -ua, -hw], [-ua, C * 1e3 / dt + ua, 0],
+                                      [-hw, 0, Cw * 1e3 / dt + hw]]))
+    x = np.full(3, float(outside if start is None else start))
+    air, heat, stored = np.empty(n), np.zeros(n), 0.0
+    air[0] = x[0]
+    for k in range(1, n):
+        e = target - x[0]
+        want = 1000 * e + stored
+        heat[k] = min(max(want, 0), heater_max)
+        if want == heat[k]:  # stop the integral growing while the heater is at its limit
+            stored += 5 * e * dt
+        x = inverse @ np.array([AIR / dt * x[0] + loss * outside, C * 1e3 / dt * x[1], Cw * 1e3 / dt * x[2] + heat[k]])
+        air[k] = x[0]
+    return dict(heat=heat, air=air, energy=heat[1:].sum() * dt / 3600)

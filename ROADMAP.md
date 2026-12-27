@@ -27,6 +27,7 @@ flowchart LR
 | v0.8.3 | Do published studies agree on savings? | Winter yes (26-48%, ours 38%), summer no: two cars saved half as much |
 | v0.9 | Do cars with a cabin thermometer agree? | All five checks failed. Cause: cars were not warm after an hour. Fully warm, 79-83 W per degree against our 75 |
 | v0.9.1 | Can warm-up be predicted? | Yes for the same car in other weather (about 2 C), no for a different car (4-5 C) |
+| v0.9.2 | Can the open issues be closed? | Cold starts and speed: yes. Summer savings: scaled to two real cars. Sun and recirculation: need new data |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -51,6 +52,7 @@ PackTherm comes first; this is a side project.
 ## Finding your way around
 | If you want... | Open |
 |---|---|
+| The current best model | `cabin/current.py` |
 | To try your own settings | [calculator/index.html](calculator/index.html) |
 | The answers | [README.md](README.md) |
 | Every check, version by version | [docs/results-by-version.md](docs/results-by-version.md) |
@@ -61,6 +63,6 @@ PackTherm comes first; this is a side project.
 | The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
 | Which heater does what | [docs/heaters.md](docs/heaters.md) |
-| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py` |
+| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py`, `v0_9_2.py` |
 | The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py`, `instrumented.py` and `warmup.py` (v0.9) |
 | Checks on the code | `tests/` |

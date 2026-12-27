@@ -1,12 +1,12 @@
 # What does comfort in a car cabin cost?
 
-**At 0 C, heating a small electric car can cut its city range from about 119 miles to 77 with a plain electric heater, or 97 with a
-heat pump. Reusing cabin air gives back about 12 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
+**At 0 C, heating a small electric car can cut its city range from about 119 miles to 75 with a plain electric heater, or 96 with a
+heat pump. Reusing cabin air gives back about 11 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.1 done, v1.0 next.**
+A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.2 done, v1.0 next.**
 Built with AI assistance.
 
-![Range and comfort](figures/v0.6.png)
+![Range](figures/range.png)
 
 **Try it:** download [calculator/index.html](calculator/index.html) and open it in a browser. No installation.
 
@@ -17,27 +17,29 @@ Built with AI assistance.
 | Conditions | Climate power | City range | Open-road range |
 |---|---|---|---|
 | Heating and cooling off | 0 W | 119 miles | 100 miles |
-| 0 C, plain electric heater, fresh air | 1650 W | 77 | 84 |
-| 0 C, plain electric heater, 72% of air recirculated | 1030 W | 89 | 89 |
-| 0 C, heat pump, fresh air | 680 W | 97 | 93 |
-| 0 C, heat pump, 72% recirculated | 420 W | 104 | 95 |
+| 0 C, plain electric heater, fresh air | 1760 W | 75 | 81 |
+| 0 C, plain electric heater, 72% of air recirculated | 1140 W | 86 | 86 |
+| 0 C, heat pump, fresh air | 720 W | 96 | 91 |
+| 0 C, heat pump, 72% recirculated | 470 W | 103 | 94 |
 | 35 C and sunny, fresh air | 911 W | 91 | 91 |
-| 35 C and sunny, 72% recirculated | 607 W | 99 | 93 |
+| 35 C and sunny, 72% recirculated | 771 W | 95 | 92 |
+
+Climate power is for town. **Starting from cold costs about 1.3 to 2.7 more city miles at 0 C** with a plain heater, once per start, to warm the car through.
 
 [How the two heaters differ, and which cars have them](docs/heaters.md).
 
 **What recirculation saves** while keeping CO2 at or below 1000 ppm
 
-| Conditions | Driver alone | Two people | Model's own range, driver alone | What published work suggests |
-|---|---|---|---|---|
-| Winter, 0 C | 38% | 24% | 0-63% | 26-48% for a driver alone |
-| Mild, 26 C, 50% humidity | 21% | 12% | 0-43% | about half of ours |
-| Humid, 32 C, 75% | 45% | 27% | 0-68% | about half of ours |
-| Hot, 35 C, 45% | 33% | 20% | 0-58% | about half of ours |
-| Hot and dry, 42 C, 20% | 26% | 16% | 0-51% | about half of ours |
+| Conditions | Driver alone | Two people |
+|---|---|---|
+| Winter, 0 C, town | 35% | 23% |
+| Mild, 26 C, 50% humidity | 10% | 6% |
+| Humid, 32 C, 75% | 21% | 12% |
+| Hot, 35 C, 45% | 15% | 9% |
+| Hot and dry, 42 C, 20% | 12% | 7% |
 
-**Winter looks reasonable, summer is probably too high.** Five published heating results fall on both sides of ours. Two real
-cars measured in the heat saved about half of what this model gives for them. [The comparison](docs/v0.8.3-explained.md).
+**These are estimates, not measurements.** In winter, published work suggests 26-48% for a driver alone. In summer our own model gave about twice what two
+real cars saved, so the summer figures here are scaled down to match them. [The comparison](docs/v0.8.3-explained.md).
 
 ![Published savings beside ours](figures/v0.8.3.png)
 
@@ -46,14 +48,14 @@ cars measured in the heat saved about half of what this model gives for them. [T
 ![Two cars with a cabin thermometer](figures/v0.9.png)
 
 An hour after a cold start, seats and body are still soaking up heat, so heating costs more than the table above. Fully warm, two cars we had not
-used before needed 79-83 W per degree in town, close to the 75 W we use. A new warm-up model, fitted to one cold test, predicts the same car in
+used before needed 79-83 W per degree in town, close to the 75 W we had been using. A new warm-up model, fitted to one cold test, predicts the same car in
 other weather to about 2 C, but does not transfer to a different car. [In plain words](docs/v0.9-explained.md).
 
 **Heat pumps use far less electricity, except in deep cold.** At -7 C, five heat-pump cars used 29-72 W per degree and four with plain heaters 88-112 W, all
 about an hour in. At -18 C the one we could check switched its heat pump off. [Seven earlier cars](docs/v0.8-explained.md).
 
 **Also found**
-- Staying warm takes about 75 W for each degree above outside, and anywhere from 40 to 97 W between trips.
+- Staying warm takes about 80 W for each degree above outside in town, 92 W at 48 mph and 99-115 W at 65 mph. Single trips vary from 40 to 97 W.
 - More passengers means less saving: each person needs about 9 litres of fresh air a second. With four, there is none.
 - Each degree on the thermostat costs about 1.3 city miles at 0 C.
 - Recirculating backfires when it is cooler than about 23 C outside and the car needs cooling.
@@ -70,6 +72,7 @@ about an hour in. At -18 C the one we could check switched its heat pump off. [S
 | Heating power of six other cars, from the i3 figure | four within 25% | one, **fail** |
 | Heating power of a car not seen before | within 20% | 47% out, **fail** |
 | Heating power, two cars with cabin thermometers | three quarters within 25% | 2 of 4, **fail**; 4 of 4 later the same day, not scored |
+| Warm-up model carried from one car to another | 20% or less | 42%, **fail** |
 | Cabin temperature on a cold start, old model | 3 C or less | 13-22 C, **fail** |
 | Cooling power, the same two cars | three quarters within 30% | 2 of 3, **fail** |
 | Cooling power of six other cars | four within 30% | all six, **pass**, but it barely tells cars apart |
@@ -112,4 +115,4 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`

@@ -2,6 +2,13 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.9.2, 27 Dec 2026: open issues
+- [Test](docs/v0.9.2-test.md) written first; all three checks failed, and each told us what to do.
+- **Fixed:** separate heat loss for town (80 W per C) and open road (92). A cold start now has a price: 1.3-2.7 city miles at 0 C.
+- **Corrected:** summer savings scaled to two real cars, so 35 C goes from 33% to 15%.
+- **Still open:** how much the sun adds, and a direct measurement of recirculation. Neither can be settled with the data we have.
+- One file, `cabin/current.py`, now holds the current best model; the calculator is a copy of it.
+
 ## v0.9 and v0.9.1, 27 Dec 2026: cars with a thermometer inside. Failed all five checks, but explained why
 - [Test](docs/v0.9-test.md) committed before opening the 2019 Leaf Plus and 2020 Bolt data. All five marks missed.
 - **Cause:** an hour after a cold start, cars are still soaking up heat. Fully warm, both need 79-83 W per degree in town, close to our 75.
