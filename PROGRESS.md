@@ -2,6 +2,9 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.9, in progress: cars with a thermometer inside
+- 27 Dec 2026: Leaf Plus and Bolt data found, with cabin temperature and separate heater and cooling meters. [Test](docs/v0.9-test.md) written first.
+
 ## v0.8.1 to v0.8.3, 27 Dec 2026: tidying up before v0.9
 - **v0.8.1, mistakes fixed.** Winter heating ignored the body heat of extra passengers, which summer counted: with two people the saving
   goes from 23% to 24%, a driver alone is unchanged. Calling the winter savings "probably too high" rested on one car, so that is withdrawn.
