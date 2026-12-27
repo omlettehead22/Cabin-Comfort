@@ -49,6 +49,9 @@ The written report is on hold; say when you want it. Nobody is approached until 
 average car. It will ask for the heater type and compare a model with similar cars. v0.9 adds a second rule:
 ask for one warm-up test of the user's own car, because a fitted warm-up model does not transfer between cars.
 
+**Decided 27 Dec 2026: if Argonne does not allow commercial use, this stays a portfolio project.** Then the recirculation planner is still worth building as the
+finished piece, the checker and the engineer interviews are dropped, and non-commercial data (such as Xiaomi's road tests) can be considered.
+
 **Rethink again if** no usable airflow data can be found or measured: the recirculation saving stays unproven without it.
 **Open points:** licence (none chosen, all rights reserved), and whether each dataset may be used commercially.
 PackTherm comes first; this is a side project.
