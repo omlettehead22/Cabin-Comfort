@@ -4,13 +4,12 @@
 
 ```mermaid
 flowchart LR
-  A["v0.1 to v0.3<br/>Predict cabin temperature<br/><i>works from cold only</i>"] --> B["v0.4<br/>Winter recirculation"]
-  B --> C["v0.5<br/>Summer cooling"]
-  C --> D["v0.6<br/>Range and comfort"]
-  D --> E["v0.7<br/>Try-it-yourself calculator<br/><b>we are here</b>"]
-  E --> F["v1.0<br/>Final report, repo public"]
-  F --> G["v1.1 to v1.3<br/>Better data, second car"]
-  G --> H["v2.0<br/>Model checker for<br/>cabin engineers"]
+  A["v0.1 to v0.3<br/>Predict cabin temperature<br/><i>works from cold only</i>"] --> B["v0.4 to v0.6<br/>Recirculation, summer,<br/>range and comfort"]
+  B --> C["v0.7<br/>Calculator"]
+  C --> D["v0.8<br/>Six more cars<br/><b>we are here</b>"]
+  D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature"]
+  E --> F["v1.0<br/>Working model checker"]
+  F --> G["Show it to engineers"]
 ```
 
 ## Where it stands
@@ -24,25 +23,20 @@ flowchart LR
 | v0.6 | What is that in miles and comfort? | 0 C cuts city range from 119 to 77 miles; recirculation returns 12 |
 | v0.7 | Can anyone try it? | Yes, a one-page calculator that matches the Python model |
 
-## Left to finish
-- **v1.0, final report.** One short write-up, a two-minute spoken summary, then make the repo public.
-  It goes public only when the author can explain the main results without notes.
-
-## After v1.0: a tool for cabin engineers (proposed)
-**For:** engineers building cabin recirculation and comfort models, starting with small EV and HVAC suppliers, start-ups
-and university teams. **Job:** find out how accurate their model is on real cars, and where it goes wrong.
-
-It does not compete with full simulation suites. It sits beside them: bring your model's predictions, get them scored.
+## Where it is going
+**A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
+accurate they are against real cars, and where they go wrong. It sits beside full simulation suites, not against them.
 
 | Version | What it adds | Done when |
 |---|---|---|
-| v1.1 | Fresh-air and recirculation measurements from published tests | the 0-63% saving range is clearly narrower, or we know it cannot be |
-| v1.2 | A second car, and the known errors fixed (heater water loop, cold-weather losses) | heater energy within 10% on trips not used for fitting |
-| v1.3 | Prototype checker: upload predictions as CSV, get errors by condition beside our reference model | three engineers have tried it on their own model |
-| v2.0 | First product version, shaped by what those engineers said | someone uses it twice without being asked |
+| v0.8 | Heat loss and cooling power for six more electric cars | a car the model has not seen is predicted within 20% |
+| v0.9 | Newer Argonne tests (Leaf Plus, Bolt, Model 3), where cabin temperature was measured | cabin temperature and heating power are checked on at least two more cars |
+| v1.0 | Working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
+| After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
-**Stop or rethink if** nobody in ten conversations has this problem, or no usable airflow data can be found or measured.
+The written report is on hold until v0.9. Nobody is approached until v1.0 works.
 
+**Rethink if** v0.8 shows cars differ too much to predict, or no usable airflow data can be found or measured.
 **Open points:** licence (none chosen, all rights reserved), and whether each dataset may be used commercially.
 PackTherm comes first; this is a side project.
 

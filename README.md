@@ -1,9 +1,10 @@
 # What does comfort in a car cabin cost?
 
 **At 0 C, heating a small electric car cuts its city range from about 119 to 77 miles. Reusing cabin air instead of
-heating fresh air gives about 12 of those miles back.** For a driver alone; calculated, with wide uncertainty.
+heating fresh air gives up to about 12 of those miles back.** For a driver alone; calculated, and measurements on another car suggest the
+real gain is smaller.
 
-A rebuild of my 2024 undergraduate thesis, checked against real BMW i3 data. **Work in progress: v0.7.**
+A rebuild of my 2024 undergraduate thesis, checked against real BMW i3 data. **Work in progress: v0.8.**
 Built with AI assistance.
 
 ![Range and comfort](figures/v0.6.png)
@@ -31,6 +32,10 @@ Built with AI assistance.
 | Humid, 32 C, 75% | 45% | 27% | 0-68% |
 | Hot, 35 C, 45% | 33% | 20% | 0-58% |
 | Hot and dry, 42 C, 20% | 26% | 16% | 0-51% |
+
+**These are probably too high.** A 2022 study measured a parked Nissan Leaf and found recirculation saved 25-30% of
+heating energy and 20% of cooling energy, where this model would say about 47% and 39%. One run per mode, in different
+conditions, so not a direct test. Checking against more cars is [the current work](docs/v0.8-test.md).
 
 **Also found**
 - Staying warm takes about 75 W for each degree above outside, and anywhere from 40 to 97 W between trips.
