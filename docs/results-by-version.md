@@ -2,6 +2,16 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.10: recirculation planner
+| Check | Result |
+|---|---|
+| Recommendation keeps CO2 and fogging limits, and is the most allowed, 500 settings | pass |
+| Button timing replayed second by second | peaks within 1%, pass |
+| Page equals Python, 500 settings | pass |
+| Against a real car | **not done** |
+
+These test the code, not the physics. [Details](v0.10-explained.md).
+
 ## v0.9.2: open issues (failed all three checks)
 | Check | Result |
 |---|---|

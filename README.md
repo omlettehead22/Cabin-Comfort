@@ -3,12 +3,14 @@
 **At 0 C, heating a small electric car can cut its city range from about 119 miles to 75 with a plain electric heater, or 96 with a
 heat pump. Reusing cabin air gives back about 11 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.3 done. Not a product yet.**
+A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.10 done. Not a product yet.**
 Built with AI assistance.
 
 ![Range](figures/range.png)
 
-**Try it:** download [calculator/index.html](calculator/index.html) and open it in a browser. No installation.
+**Try it:** download either page and open it in a browser. No installation.
+- [Recirculation planner](planner/index.html): how long to leave the recirculation button on, given CO2 and window fogging
+- [Calculator](calculator/index.html): what any setting costs in range
 
 ## Results
 
@@ -37,6 +39,9 @@ Climate power is for town. **Starting from cold costs about 1.3 to 2.7 more city
 | Humid, 32 C, 75% | 21% | 12% |
 | Hot, 35 C, 45% | 15% | 9% |
 | Hot and dry, 42 C, 20% | 12% | 7% |
+
+These need a car that switches the flap by itself every minute or so. **A driver pressing a button every ten minutes gets less:** at 0 C about 23% alone and 7% with a
+passenger, because CO2 climbs while the button is on. [How the planner works](docs/v0.10-explained.md).
 
 **These are estimates, not measurements.** In winter, measured airflow in real cars allows 24-49% for a driver alone, and published work suggests 26-48%
 ([why](docs/v0.9.3-explained.md), and [how to measure it in a day](docs/recirculation-experiment.md)). "Fresh air" in these tables means 32 litres a second, what we infer for
@@ -91,6 +96,7 @@ The original model had reversed heating/cooling signs, a "PMV" that was a straig
 and a recirculation saving (44%) that compared two different controllers. Its results should not be used.
 
 ## Find your way around
+- [Planner](planner/index.html): how long to recirculate, and [how it decides](docs/v0.10-explained.md)
 - [Calculator](calculator/index.html): try your own weather, passengers and air setting
 - [Roadmap](ROADMAP.md): where this is going, and a guide to the files
 - [Results by version](docs/results-by-version.md): every check in detail
@@ -115,4 +121,4 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`, `python v0_9_3.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`, `python v0_9_3.py`, `python v0_10.py`

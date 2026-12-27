@@ -8,8 +8,9 @@ flowchart LR
   B --> C["v0.7<br/>Calculator"]
   C --> D["v0.8<br/>Six more cars<br/><i>heating differs by heater type</i>"]
   D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><i>cars take over an hour to warm</i>"]
-  E --> F2["Measure recirculation<br/>on one real car<br/><b>next</b>"]
-  F2 --> F["v1.0<br/>Recirculation planner<br/>and model checker"]
+  E --> P["v0.10<br/>Recirculation planner"]
+  P --> F2["Measure recirculation<br/>on one real car<br/><b>next</b>"]
+  F2 --> F["v1.0<br/>Model checker"]
   F --> G["Show it to engineers"]
 ```
 
@@ -30,6 +31,7 @@ flowchart LR
 | v0.9.1 | Can warm-up be predicted? | Yes for the same car in other weather (about 2 C), no for a different car (4-5 C) |
 | v0.9.2 | Can the open issues be closed? | Cold starts and speed: yes. Summer savings: scaled to two real cars. Sun and recirculation: need new data |
 | v0.9.3 | Is the recirculation saving believable? | 35%, inside the 24-49% that measured airflow allows. Still not measured directly |
+| v0.10 | How long should you recirculate? | A planner page. At 0 C alone: 5 minutes in 10, 75 to 82 miles. Automatic switching reaches 86 |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -39,7 +41,7 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 |---|---|---|
 | Next | Recirculation measured on one car, on and off: [the plan](docs/recirculation-experiment.md) | our model predicts the saving within 10 points |
 | Next | Argonne's answer on commercial use: [permissions](docs/data-permissions.md) | written reply |
-| v1.0 | Recirculation planner, plus a working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
+| v1.0 | A working checker (the planner half is done, v0.10): upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
 | Alongside | Summer savings | the same one-car test on a hot day |
 | After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
@@ -49,7 +51,7 @@ The written report is on hold; say when you want it. Nobody is approached until 
 average car. It will ask for the heater type and compare a model with similar cars. v0.9 adds a second rule:
 ask for one warm-up test of the user's own car, because a fitted warm-up model does not transfer between cars.
 
-**Decided 27 Dec 2026: if Argonne does not allow commercial use, this stays a portfolio project.** Then the recirculation planner is still worth building as the
+**Decided 27 Dec 2026: if Argonne does not allow commercial use, this stays a portfolio project.** Then the recirculation planner (built in v0.10) is the
 finished piece, the checker and the engineer interviews are dropped, and non-commercial data (such as Xiaomi's road tests) can be considered.
 
 **Rethink again if** no usable airflow data can be found or measured: the recirculation saving stays unproven without it.
@@ -60,6 +62,7 @@ PackTherm comes first; this is a side project.
 | If you want... | Open |
 |---|---|
 | The current best model | `cabin/current.py` |
+| How long to recirculate | [planner/index.html](planner/index.html), rules in `cabin/planner.py` |
 | To try your own settings | [calculator/index.html](calculator/index.html) |
 | The answers | [README.md](README.md) |
 | Every check, version by version | [docs/results-by-version.md](docs/results-by-version.md) |
@@ -70,6 +73,6 @@ PackTherm comes first; this is a side project.
 | The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
 | Which heater does what | [docs/heaters.md](docs/heaters.md) |
-| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py`, `v0_9_2.py` |
+| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py`, `v0_9_2.py`, `v0_9_3.py`, `v0_10.py` |
 | The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py`, `instrumented.py` and `warmup.py` (v0.9) |
 | Checks on the code | `tests/` |

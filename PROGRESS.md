@@ -2,6 +2,12 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.10, 27 Dec 2026: recirculation planner
+- New page, [planner/index.html](planner/index.html): how many minutes in ten to recirculate, held back by CO2 and window fogging. [In plain words](docs/v0.10-explained.md).
+- Found that switching speed matters: at 0 C a driver alone saves 23% with a button pressed every ten minutes, 35% if the car switches every minute. The earlier
+  savings tables assume the second, and the README now says so.
+- Not checked against a real car. Fogging advice in hard frost is optimistic.
+
 ## v0.9.3, 27 Dec 2026: recirculation, permissions, industry
 - Airflow now comes from measurements in real cars, and a car is never treated as sealed. Our 35% winter saving fits inside the 24-49% the evidence allows.
   [In plain words](docs/v0.9.3-explained.md).
