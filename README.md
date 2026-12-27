@@ -3,7 +3,7 @@
 **At 0 C, heating a small electric car can cut its city range from about 119 miles to 75 with a plain electric heater, or 96 with a
 heat pump. Reusing cabin air gives back about 11 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.2 done, v1.0 next.**
+A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.9.3 done. Not a product yet.**
 Built with AI assistance.
 
 ![Range](figures/range.png)
@@ -38,7 +38,9 @@ Climate power is for town. **Starting from cold costs about 1.3 to 2.7 more city
 | Hot, 35 C, 45% | 15% | 9% |
 | Hot and dry, 42 C, 20% | 12% | 7% |
 
-**These are estimates, not measurements.** In winter, published work suggests 26-48% for a driver alone. In summer our own model gave about twice what two
+**These are estimates, not measurements.** In winter, measured airflow in real cars allows 24-49% for a driver alone, and published work suggests 26-48%
+([why](docs/v0.9.3-explained.md), and [how to measure it in a day](docs/recirculation-experiment.md)). "Fresh air" in these tables means 32 litres a second, what we infer for
+the test cars. Full fresh air on a high fan costs far more. In summer our own model gave about twice what two
 real cars saved, so the summer figures here are scaled down to match them. [The comparison](docs/v0.8.3-explained.md).
 
 ![Published savings beside ours](figures/v0.8.3.png)
@@ -97,16 +99,14 @@ and a recirculation saving (44%) that compared two different controllers. Its re
   [v0.6 range and comfort](docs/v0.6-explained.md), [v0.8 seven cars](docs/v0.8-explained.md),
   [v0.8.3 other people's models](docs/v0.8.3-explained.md), [v0.9 cabin thermometers](docs/v0.9-explained.md)
 - [Heater types](docs/heaters.md)
-- [References](docs/references.md)
+- [References](docs/references.md), [may we use the data?](docs/data-permissions.md), [what the industry wants](docs/industry.md)
 
 ## Run it
 1. BMW i3 trips (Steinstraeter, Buberger, Trifonov, TU Munich, CC BY 4.0, doi:10.21227/6jr9-5235):
    unzip `Measurement Data.zip` into `data/i3/`.
 2. Sedan data (CC BY 4.0, doi:10.17632/8mfgd8w9rg.1): put `Thermal Cabin Database.xlsx` in `data/`.
-3. Argonne tests: unzip `All_Data-2014_BMW_i3-BEV.zip` into `data/argonne/`. This data is from the Downloadable
-   Dynamometer Database (http://www.transportation.anl.gov/D3/) and was generated at the Advanced Powertrain
-   Research Facility (APRF) at Argonne National Laboratory under the funding and guidance of the U.S.
-   Department of Energy (DOE).
+3. Argonne tests: unzip `All_Data-2014_BMW_i3-BEV.zip` into `data/argonne/`. This data is from the Downloadable Dynamometer Database and was generated at the Advanced Mobility Technology Laboratory (AMTL) at
+   Argonne National Laboratory under the funding and guidance of the U.S. Department of Energy (DOE).
    For v0.8, put the `Test Data.txt` files of each car's archive in `data/argonne_cars/`, one folder each: `i3`, `leaf13`,
    `focus`, `spark`, `bclass`, `egolf`, `soul`.
    For v0.9, put the 2 Hz climate columns of the 2019 Leaf Plus and 2020 Bolt "Extended Datasets" in `data/v09/leaf/` and `data/v09/bolt/`
@@ -115,4 +115,4 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`, `python v0_9_3.py`

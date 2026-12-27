@@ -106,7 +106,7 @@ dt{font-weight:600}dd{margin:0}dd b{font-size:20px;font-weight:800}.bad{color:li
 </style>
 <section class="trust"><div class="in">
  <h2>Trust the direction, not the exact number</h2>
- <p><strong>Calculated, not measured.</strong> The saving from recirculation depends on how much heat leaves with the air and how much through the walls. No public data for this car shows that split. Tests on a parked Nissan Leaf found savings of 25–30% heating and 20% cooling, and other published work gives more. At this page's 72% setting in winter, published figures suggest 26% to 48% against 35% here in town. <strong>Summer savings are scaled down to match two real cars</strong>, a Toyota Prius and a Nissan Leaf, which saved a little under half of what our model calculated.</p>
+ <p><strong>Calculated, not measured.</strong> The saving from recirculation depends on how much heat leaves with the air and how much through the walls. We have no direct measurement of that split. Airflow measured in real cars allows a winter saving of 24% to 49% for a driver alone. Tests on a parked Nissan Leaf found savings of 25–30% heating and 20% cooling, and other published work gives more. At this page's 72% setting in winter, published figures suggest 26% to 48% against 35% here in town. <strong>Summer savings are scaled down to match two real cars</strong>, a Toyota Prius and a Nissan Leaf, which saved a little under half of what our model calculated.</p>
  <p><strong>Heat needed.</strong> This page uses 80 W per degree in town and 92 W on the open road, measured on two cars once fully warm. At a steady 65 mph they needed 99 to 115 W, so motorway range is worse than shown.</p>
  <p><strong>Cold weather is worse than shown.</strong> Against lab tests of a BMW i3 in town, this model used 5% too little energy at 2 °C, 16% at −7 °C and 25% at −18 °C. Cold tyres, battery and air are left out. That car very probably had a heat pump, so expect a bigger gap with a plain heater.</p>
  <p><strong>Summer was closer.</strong> In a hot lab the cooling estimate was within about a third for seven cars, but missed one of two newer cars by nearly half.</p>
@@ -123,6 +123,7 @@ dt{font-weight:600}dd{margin:0}dd b{font-size:20px;font-weight:800}.bad{color:li
  <div><h3>Heat pump, with electric backup</h3><p>Pulls heat in from outside. We use 2.4 units of heat per unit of electricity at 0 °C, 1.6 at −7 °C, and no gain by −18 °C, where the backup does the work. Real cars vary widely.</p>
  <p>Cars we tested: Nissan Leaf SV 2013, Kia Soul EV 2015, VW e-Golf 2015, BMW i3 2014, Nissan Leaf Plus 2019. At −7 °C, about an hour in, they used 29 to 72 W of electricity per degree. On some models it was an extra, so check your car's specification.</p></div>
 </section>
+<p class="in" style="padding-block:0 28px;font-size:14px;max-width:90ch">This data is from the Downloadable Dynamometer Database and was generated at the Advanced Mobility Technology Laboratory (AMTL) at Argonne National Laboratory under the funding and guidance of the U.S. Department of Energy (DOE). Driving and heating data also from Steinstraeter, Buberger and Trifonov, TU Munich, CC BY 4.0, doi:10.21227/6jr9-5235.</p>
 </main>
 
 <script id="model">
@@ -162,6 +163,7 @@ function pmv(ta, tr, vel, rh, met, clo) { // ISO 7730
 
 // s: {summer, out, set, rh, sun, people, recirc (0-1), road}. o: the uncertain inputs.
 function run(s, o = {total: 75, scale: 1, aperture: 1, cop: 2.9}) {
+  s = {...s, recirc: Math.min(s.recirc, 1 - 4 / freshMax(75))}; // 4 L/s always leaks in
   const aired = freshMax(s.summer ? o.total : 75) * (1 - s.recirc); // sets the CO2
   const fresh = s.summer ? freshMax(o.total) * (1 - SUMMER_SAVING * s.recirc) : aired * (o.scale || 1), dT = s.summer ? s.out - s.set : s.set - s.out;
   const r = {walls: (s.summer ? WALLS : WINTER_WALLS[s.road] * (o.scale || 1)) * dT, fresh: RHO_CP * fresh * dT, moisture: 0, sun: 0, people: 0};
@@ -239,7 +241,7 @@ function draw() {
     + (hot && you.sun ? arrow('M530 18V72', you.sun, '#d8232a') + t(562, 28, 'start', 'Sun ' + n0(you.sun) + ' W') : '');
 
   $('bh').textContent = s.road === 'city' ? 'Miles on a full battery, in the city' : 'Miles on a full battery, on the open road';
-  $('bars').innerHTML = [['Climate off', off, ''], ['All fresh air', all.miles, ''], ['Your setting', you.miles, 'you']].map(([l, m, c]) =>
+  $('bars').innerHTML = [['Climate off', off, ''], ['Not recirculating', all.miles, ''], ['Your setting', you.miles, 'you']].map(([l, m, c]) =>
     `<div class="bar ${c}"><span>${l}</span><div><i style="width:${74 * m / 125}%"></i>${n0(m)}</div></div>`).join('');
   $('span').textContent = `Your setting could plausibly be anywhere from ${n0(lh[1].miles)} to ${n0(lh[0].miles)} miles, from ${n0(lh[1].power)} W down to ${n0(lh[0].power)} W.`
     + (!hot && v.out < 0 ? ' Below freezing, expect the lower end or worse.' : '');

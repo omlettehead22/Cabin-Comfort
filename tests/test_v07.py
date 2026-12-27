@@ -21,7 +21,7 @@ def page(cases):
 
 def python(s):
     r = run(s["out"], s["set"], s["summer"], s["recirc"], s["people"], s["road"], "electric", s["rh"], s["sun"])
-    fog = None if s["summer"] else settled(Cabin(), s["out"], s["recirc"], s["people"], s["set"])["fog_margin"]
+    fog = None if s["summer"] else settled(Cabin(), s["out"], min(s["recirc"], 1 - 4 * 1.2072 / 39), s["people"], s["set"])["fog_margin"]
     return dict(r, fog=fog)
 
 

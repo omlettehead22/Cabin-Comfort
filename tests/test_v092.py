@@ -26,3 +26,10 @@ def test_cold_start_costs_miles_only_when_cold():
 def test_thermostat_settles_at_the_steady_heat():
     r = drive((150, 60, 20, 150), 0, 1500)
     assert r["air"][-1] == pytest.approx(22, abs=.1) and r["heat"][-1] == pytest.approx(LOSS * 22, rel=.02)
+
+
+def test_a_car_is_never_sealed():  # v0.9.3
+    from cabin.current import LEAK, fresh_flow
+    assert fresh_flow(1) == LEAK and fresh_flow(0) == pytest.approx(39 / 1.2072)
+    assert run(0, recirculated=1)["heat"] == pytest.approx((41 + 1.2072 * LEAK) * 22)
+    assert run(0, recirculated=1)["co2"] == pytest.approx(420 + 18.75 / 3600 / LEAK * 1e6, rel=1e-3)

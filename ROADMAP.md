@@ -8,7 +8,8 @@ flowchart LR
   B --> C["v0.7<br/>Calculator"]
   C --> D["v0.8<br/>Six more cars<br/><i>heating differs by heater type</i>"]
   D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><i>cars take over an hour to warm</i>"]
-  E --> F["v1.0<br/>Working model checker<br/><b>next</b>"]
+  E --> F2["Measure recirculation<br/>on one real car<br/><b>next</b>"]
+  F2 --> F["v1.0<br/>Recirculation planner<br/>and model checker"]
   F --> G["Show it to engineers"]
 ```
 
@@ -28,6 +29,7 @@ flowchart LR
 | v0.9 | Do cars with a cabin thermometer agree? | All five checks failed. Cause: cars were not warm after an hour. Fully warm, 79-83 W per degree against our 75 |
 | v0.9.1 | Can warm-up be predicted? | Yes for the same car in other weather (about 2 C), no for a different car (4-5 C) |
 | v0.9.2 | Can the open issues be closed? | Cold starts and speed: yes. Summer savings: scaled to two real cars. Sun and recirculation: need new data |
+| v0.9.3 | Is the recirculation saving believable? | 35%, inside the 24-49% that measured airflow allows. Still not measured directly |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -35,8 +37,10 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 
 | Version | What it adds | Done when |
 |---|---|---|
-| v1.0 | Working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
-| Alongside | Summer savings and recirculation | tested against data that records the fresh or recirculated setting. Not found yet |
+| Next | Recirculation measured on one car, on and off: [the plan](docs/recirculation-experiment.md) | our model predicts the saving within 10 points |
+| Next | Argonne's answer on commercial use: [permissions](docs/data-permissions.md) | written reply |
+| v1.0 | Recirculation planner, plus a working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
+| Alongside | Summer savings | the same one-car test on a hot day |
 | After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
 The written report is on hold; say when you want it. Nobody is approached until v1.0 works.

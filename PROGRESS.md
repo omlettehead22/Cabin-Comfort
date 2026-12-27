@@ -2,6 +2,13 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.9.3, 27 Dec 2026: recirculation, permissions, industry
+- Airflow now comes from measurements in real cars, and a car is never treated as sealed. Our 35% winter saving fits inside the 24-49% the evidence allows.
+  [In plain words](docs/v0.9.3-explained.md).
+- The saving itself is still not measured. [A one-day test](docs/recirculation-experiment.md) with one electric car would do it.
+- [Permissions](docs/data-permissions.md): the Munich data is fine for a product. Argonne's page does not mention commercial use, so ask first.
+- [Industry](docs/industry.md): the problem is real, demand for our tool is unproven. A recirculation planner fits better than a checker alone.
+
 ## v0.9.2, 27 Dec 2026: open issues
 - [Test](docs/v0.9.2-test.md) written first; all three checks failed, and each told us what to do.
 - **Fixed:** separate heat loss for town (80 W per C) and open road (92). A cold start now has a price: 1.3-2.7 city miles at 0 C.

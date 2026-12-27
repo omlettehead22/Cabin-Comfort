@@ -15,7 +15,7 @@ ROWS = [("Heating and cooling off", run(22), None), ("0 °C, plain electric heat
 fig, ax = plt.subplots(figsize=(8, 3.4), layout="constrained")
 for y, (name, fresh, recirc) in enumerate(ROWS[::-1]):
     off = recirc is None
-    ax.barh(y, fresh["miles"], .55, color="#9A9A9A" if off else "#1F6FB2", label="All fresh air" if y == 0 else None)
+    ax.barh(y, fresh["miles"], .55, color="#9A9A9A" if off else "#1F6FB2", label="Not recirculating" if y == 0 else None)
     end = fresh["miles"]
     if not off:
         ax.barh(y, recirc["miles"] - end, .55, left=end, color="#F2B8A0", hatch="//", edgecolor="#C4511C", lw=0,

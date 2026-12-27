@@ -1,4 +1,4 @@
-"""The current best model in one place (v0.9.2). The calculator is a copy of this; tests/test_v07.py checks they agree.
+"""The current best model in one place (v0.9.3). The calculator is a copy of this; tests/test_v07.py checks they agree.
 Older versions keep their own settings so their results can still be rerun."""
 from cabin.comfort import comfort
 from cabin.cooling import Summer, load
@@ -6,7 +6,12 @@ from cabin.heaters import electricity
 from cabin.range import miles
 from cabin.recirculation import Cabin, PERSON_HEAT, RHO_CP, saturation, settled
 
-FRESH = 39.0                              # W per C carried out by fresh air with no recirculation (32 L/s). Not measured directly.
+FRESH = 39.0                              # W per C carried out by air at slider 0 (32 L/s): the cars' own setting in the tests, inferred
+LEAK = 4.0                                # L/s that still gets in with everything recirculated (Fruin 2011, low end for an 8-year-old car)
+RECIRC_MODE = (3.7, 11.8)                 # L/s, recirculation on, 8-year-old car, 3.3-4.7 m3 cabin (Fruin 2011)
+FRESH_MODE = (41.0, 136.0)                # L/s, fresh-air mode (Hudda and Fruin 2018)
+FAN_HIGH = (62.5, 83.3)                   # L/s, six parked cars, second-highest fan (Knibbs 2009)
+CO2_ROOM = 1000                           # ppm
 WALLS = {"city": 41.0, "open": 53.0}      # W per C: totals of 80 in town and 92 at 48 mph, measured on the Leaf Plus and Bolt
 SUMMER_SAVING = 0.46                      # two real cars saved 0.48 and 0.44 of what the v0.5 model calculates
 COOLING_PER_UNIT = 2.9
@@ -15,8 +20,14 @@ DRIVE = {"city": (155.55576836979498, 19.516443233695348), "open": (185.41477354
 COLD_START = (14.0, 30.0)                 # extra Wh of heat per C to warm the car through once: lowest and highest of three cars
 
 
+def fresh_flow(recirculated):
+    """Fresh air, L/s. A car is never sealed, so it cannot fall below the leakage."""
+    return max(FRESH / RHO_CP * (1 - recirculated), LEAK)
+
+
 def run(outside, inside=22.0, summer=False, recirculated=0.0, people=1, road="city", heater="electric", rh=0.5, sun=0.0):
-    fresh = FRESH / RHO_CP * (1 - recirculated)
+    fresh = fresh_flow(recirculated)
+    recirculated = min(recirculated, 1 - LEAK * RHO_CP / FRESH)
     if summer:
         heat = load(Cabin(), Summer(outside, rh, sun), SUMMER_SAVING * recirculated, people, inside=inside)["total"]
         power, cabin_rh, clo = max(heat, 0) / COOLING_PER_UNIT, 0.5, 0.5

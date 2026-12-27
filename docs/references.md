@@ -4,10 +4,13 @@
 - Argonne National Laboratory, Downloadable Dynamometer Database: 2014 BMW i3, 2013 Nissan Leaf SV, 2013 Ford Focus
   Electric, 2015 Chevrolet Spark EV, 2015 Mercedes-Benz B-Class Electric, 2015 Volkswagen e-Golf, 2015 Kia Soul EV,
   2019 Nissan Leaf Plus, 2020 Chevrolet Bolt.
-  http://www.transportation.anl.gov/D3/. Generated at the Advanced Powertrain Research Facility under the funding and
-  guidance of the U.S. Department of Energy.
+  https://www.anl.gov/taps/downloadable-dynamometer-database
+   "This data is from the Downloadable Dynamometer Database and was generated at the Advanced Mobility Technology Laboratory (AMTL) at
+   Argonne National Laboratory under the funding and guidance of the U.S. Department of Energy (DOE)."
 - Steinstraeter, Buberger, Trifonov, TU Munich. BMW i3 driving and heating data. CC BY 4.0. doi:10.21227/6jr9-5235
-- Thermal Cabin Database (sedan). CC BY 4.0. doi:10.17632/8mfgd8w9rg.1
+- Thermal Cabin Database (sedan). Listed as CC BY 4.0. doi:10.17632/8mfgd8w9rg.1. Used in v0.1 only.
+
+What each licence allows: [data-permissions.md](data-permissions.md)
 
 **Papers used to check or explain results**
 1. Humphries K, Loiselle-Lapointe A (2026). Analysis of Heating System Impacts on Battery Electric Vehicle Operation at
@@ -28,6 +31,16 @@
    doi:10.3390/wevj9040051
 8. Muratori L, Peretto L, Pulvirenti B, Di Sante R, Bottiglieri G, Coiro F (2022). Optimal Control of Air Conditioning Systems by
    Means of CO2 Sensors in Electric Vehicles. Sensors 22(3), 1190. doi:10.3390/s22031190
+9. Hudda N, Fruin SA (2018). Carbon dioxide accumulation inside vehicles: The effect of ventilation and driving conditions.
+   Science of The Total Environment. doi:10.1016/j.scitotenv.2017.08.105
+10. Knibbs LD, de Dear RJ, Atkinson SE (2009). Field study of air change and flow rate in six automobiles. Indoor Air 19(4), 303-313.
+   doi:10.1111/j.1600-0668.2009.00593.x
+11. Fruin SA, Hudda N, Sioutas C, Delfino RJ (2011). Predictive Model for Vehicle Air Exchange Rates Based on a Large, Representative Sample.
+   Environmental Science & Technology 45, 3569-3575. doi:10.1021/es103897u
+12. Jung H, Grady ML, Victoroff T, et al. (2017). Simultaneously reducing CO2 and particulate exposures via fractional recirculation of vehicle cabin air.
+   Atmospheric Environment. doi:10.1016/j.atmosenv.2017.04.014
+
+9, 10 and 12 were not read in full: their numbers come from abstracts and other papers' or websites' quotations.
 
 **Heater types**
 - e-Golf: Volkswagen 2015 press kit, https://media.vw.com/press-kits/2015-e-golf-press-kit
