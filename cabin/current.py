@@ -1,4 +1,4 @@
-"""The current best model in one place (v0.11). The calculator is a copy of this; tests/test_v07.py checks they agree.
+"""The current best model in one place (v0.12). The calculator is a copy of this; tests/test_v07.py checks they agree.
 Older versions keep their own settings so their results can still be rerun."""
 from cabin.comfort import comfort
 from cabin.cooling import Summer, load
@@ -12,7 +12,8 @@ RECIRC_MODE = (3.7, 11.8)                 # L/s, recirculation on, 8-year-old ca
 FRESH_MODE = (41.0, 136.0)                # L/s, fresh-air mode (Hudda and Fruin 2018)
 FAN_HIGH = (62.5, 83.3)                   # L/s, six parked cars, second-highest fan (Knibbs 2009)
 CO2_ROOM = 1000                           # ppm
-WALLS = {"city": 41.0, "open": 53.0}      # W per C: totals of 80 in town and 92 at 48 mph, measured on the Leaf Plus and Bolt
+WALLS = {"city": 41.0, "open": 48.0}      # W per C: totals of 80 in town and 87 at 48 mph, measured on the Leaf Plus and Bolt
+GLASS = 0.16                              # windscreen sits 16% of the way from outside to cabin temperature (Bolt sensor, 14-20%, 16-65 mph)
 WINTER_SAVING = 0.62                      # full recirculation saved 25% (truck, Dvorak 2025) and 25-30% (Leaf, Russi 2022); we calculate 43%
 SUMMER_SAVING = 0.46                      # two real cars saved 0.48 and 0.44 of what the v0.5 model calculates
 COOLING_PER_UNIT = 2.9
@@ -37,7 +38,7 @@ def run(outside, inside=22.0, summer=False, recirculated=0.0, people=1, road="ci
         power, cabin_rh, clo = electricity(heat, heater, outside), min(air["water"] / saturation(inside), 1), 1.0
     wh, mph = DRIVE[road]
     return dict(heat=heat, power=power, miles=miles(BATTERY, wh, power, mph), co2=settled(Cabin(), 0, recirculated, people)["co2"],
-                pmv=comfort(inside, outside, cabin_rh, clo))
+                pmv=comfort(inside, outside, cabin_rh, clo, glass=GLASS))
 
 
 def cold_start_miles(outside, inside=22.0, road="city"):

@@ -1,13 +1,13 @@
 """How much air should you recirculate? The most that keeps CO2 and window fogging within limits.
 planner/index.html is a copy of this; tests/test_planner.py checks that both agree."""
 import math
-from cabin.current import BATTERY, DRIVE, FRESH, LEAK, WALLS, WINTER_SAVING, fresh_flow, run
+from cabin.current import BATTERY, DRIVE, FRESH, GLASS, LEAK, WALLS, WINTER_SAVING, fresh_flow, run
 from cabin.heaters import electricity
 from cabin.range import miles
 from cabin.recirculation import (CO2_OUTSIDE, CO2_PERSON, OUTSIDE_RH, PERSON_HEAT, WATER_PERSON, dew_point,
                                  glass_temperature, saturation)
 
-FOG_SAFETY = 2.0     # C the side glass must stay above the dew point
+FOG_SAFETY = 2.0     # C the windscreen must stay above the dew point
 CABIN_AIR = 3000.0   # litres
 RECOVERY = 0.69      # share of the air's heat a heat exchanger recovered, net of its fans, in a truck cab (Dvorak 2025)
 WORTH_IT = 0.1       # miles; below this saving the answer is not to recirculate
@@ -15,13 +15,13 @@ MOST = 1 - LEAK / fresh_flow(0)
 
 
 def fog_margin(outside, inside, added_water):
-    """Side glass minus dew point (C). added_water: g per kg on top of the outside air."""
-    return float(glass_temperature(outside, inside) - dew_point(OUTSIDE_RH * saturation(outside) + added_water))
+    """Windscreen minus dew point (C). added_water: g per kg on top of the outside air."""
+    return float(glass_temperature(outside, inside, GLASS) - dew_point(OUTSIDE_RH * saturation(outside) + added_water))
 
 
 def water_allowed(outside, inside):
     """Water the cabin may add to the outside air before the glass gets too close to fogging, g per kg."""
-    return float(saturation(glass_temperature(outside, inside) - FOG_SAFETY) - OUTSIDE_RH * saturation(outside))
+    return float(saturation(glass_temperature(outside, inside, GLASS) - FOG_SAFETY) - OUTSIDE_RH * saturation(outside))
 
 
 def peak(on, source, cycle=10):

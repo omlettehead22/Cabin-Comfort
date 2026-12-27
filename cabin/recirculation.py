@@ -40,8 +40,9 @@ def dew_point(w):
     return 243.04 * x / (17.625 - x)
 
 
-def glass_temperature(outside, inside):
-    return outside + (inside - outside) * H_INSIDE / (H_INSIDE + H_OUTSIDE)
+def glass_temperature(outside, inside, share=H_INSIDE / (H_INSIDE + H_OUTSIDE)):
+    """share: how far the glass sits from outside to inside. 0.20 was assumed until v0.12; the current model passes the measured 0.16."""
+    return outside + (inside - outside) * share
 
 
 def fresh_for_co2(people, limit):
@@ -54,13 +55,13 @@ def share_for_co2(cabin, people, limit=1000):
     return max(0.0, 1 - fresh_for_co2(people, limit) / cabin.fresh_max) if cabin.fresh_max else 0.0
 
 
-def settled(cabin, outside, recirculated, people=1, target=22.):
+def settled(cabin, outside, recirculated, people=1, target=22., glass=.2):
     fresh = cabin.fresh_max * (1 - recirculated)
     water = OUTSIDE_RH * saturation(outside) + people * WATER_PERSON / (fresh * 1.2e-3)
     heat = (cabin.wall_loss + RHO_CP * fresh) * (target - outside) - PERSON_HEAT * (people - 1)
     return dict(heat=max(heat, 0), fresh=fresh,
                 co2=CO2_OUTSIDE + people * CO2_PERSON / fresh * 1e6, water=water,
-                fog_margin=glass_temperature(outside, target) - dew_point(water))
+                fog_margin=glass_temperature(outside, target, glass) - dew_point(water))
 
 
 def drive(cabin, outside, recirculated, people=1, minutes=30, target=22., dt=1.0, start=None):

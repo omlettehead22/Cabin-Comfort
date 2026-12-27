@@ -23,7 +23,7 @@ def cases(n=500, seed=11):
 
 def limits(c, share):
     """CO2 and fog margin worked out by the older model code, not by the planner."""
-    a = settled(Cabin(), c["outside"], share, c["people"], c["inside"])
+    a = settled(Cabin(), c["outside"], share, c["people"], c["inside"], glass=.16)
     return a["co2"], math.inf if c["outside"] > c["inside"] else a["fog_margin"]
 
 
@@ -69,10 +69,10 @@ def test_always_on_or_off_is_the_steady_answer():
 
 
 def test_fast_switching_nearly_reaches_the_steady_blend():
-    """One driver at 0 C: switched every minute, the button averages within 2 points of the 72% steady answer."""
+    """One driver at 5 C, where CO2 sets the limit: switched every minute, the button averages within 2 points of the steady answer."""
     on = max(i / 1000 for i in range(1000) if peak(i / 1000, CO2_PERSON, cycle=1) * 1e6 + 420 <= 1000)
     average = on * (1 - LEAK / fresh_flow(0))
-    assert plan(0.0)["share"] - .02 <= average <= plan(0.0)["share"]
+    assert plan(5.0)["share"] - .02 <= average <= plan(5.0)["share"]
 
 
 def test_plan_beats_the_button_which_beats_doing_nothing():

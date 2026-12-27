@@ -3,7 +3,7 @@
 **At 0 C, heating a small electric car can cut its city range from about 119 miles to 75 with a plain electric heater, or 96 with a
 heat pump. Reusing cabin air gives back about 7 or 4 of those miles, if the car controls it automatically.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.11 done. Not a product yet.**
+A rebuild of my 2024 undergraduate thesis, checked against nine real electric cars. **Work in progress: v0.12 done. Not a product yet.**
 Built with AI assistance.
 
 ![Range](figures/range.png)
@@ -19,9 +19,9 @@ Built with AI assistance.
 | Conditions | Climate power | City range | Open-road range |
 |---|---|---|---|
 | Heating and cooling off | 0 W | 119 miles | 100 miles |
-| 0 C, plain electric heater, fresh air | 1760 W | 75 | 81 |
-| 0 C, plain electric heater, 72% of air recirculated | 1380 W | 82 | 84 |
-| 0 C, heat pump, fresh air | 720 W | 96 | 91 |
+| 0 C, plain electric heater, fresh air | 1760 W | 75 | 82 |
+| 0 C, plain electric heater, 72% of air recirculated | 1380 W | 82 | 85 |
+| 0 C, heat pump, fresh air | 720 W | 96 | 92 |
 | 0 C, heat pump, 72% recirculated | 570 W | 100 | 93 |
 | 35 C and sunny, fresh air | 911 W | 91 | 91 |
 | 35 C and sunny, 72% recirculated | 771 W | 95 | 92 |
@@ -41,11 +41,11 @@ Climate power is for town. **Starting from cold costs about 1.3 to 2.7 more city
 | Hot and dry, 42 C, 20% | 12% | 7% |
 
 These need a car that switches the flap by itself every minute or so. **A driver pressing a button every ten minutes gets less:** at 0 C about 14% alone and 4% with a
-passenger, because CO2 climbs while the button is on. [How the planner works](docs/v0.10-explained.md).
+passenger, because CO2 climbs while the button is on. At 0 C and below, misting windows set a lower limit than CO2. [How the planner works](docs/v0.10-explained.md).
 
 **These are calculated, then scaled to real vehicles.** With the air fully recirculated, heating used 25% less in a truck cab and 25-30% less in a parked Nissan Leaf.
 Our own calculation said 43%, so since v0.11 winter savings are scaled to match, as summer savings already were ([why](docs/v0.11-explained.md)). Two vehicles each is thin
-evidence, and we have not measured it ourselves. "Fresh air" here means 32 litres a second, what we infer for the test cars.
+evidence, and we have not measured it ourselves. One check came later: at 50% recirculation MAHLE measured about 17% less heater energy on a Bolt, and we calculate 15%. "Fresh air" here means 32 litres a second, what we infer for the test cars.
 
 The chart below compares published savings with our model **before** both corrections.
 
@@ -63,7 +63,7 @@ other weather to about 2 C, but does not transfer to a different car. [In plain 
 about an hour in. At -18 C the one we could check switched its heat pump off. [Seven earlier cars](docs/v0.8-explained.md).
 
 **Also found**
-- Staying warm takes about 80 W for each degree above outside in town, 92 W at 48 mph and 99-115 W at 65 mph. Single trips vary from 40 to 97 W.
+- Staying warm takes about 80 W for each degree above outside in town, 87 W at 48 mph and 83-97 W at 65 mph. Single trips vary from 40 to 97 W.
 - More passengers means less saving: each person needs about 9 litres of fresh air a second. With four, there is none.
 - Each degree on the thermostat costs about 1.3 city miles at 0 C.
 - Recirculating backfires when it is cooler than about 23 C outside and the car needs cooling.
@@ -83,6 +83,8 @@ about an hour in. At -18 C the one we could check switched its heat pump off. [S
 | Warm-up model carried from one car to another | 20% or less | 42%, **fail** |
 | Cabin temperature on a cold start, old model | 3 C or less | 13-22 C, **fail** |
 | Heating saved by full recirculation, two real vehicles | set afterwards | calculated 43%, measured 25-30%: **too high, now corrected** |
+| Heating saved at 50% recirculation, MAHLE's Bolt | within 5 points | 15% against 17%, **pass** |
+| Windscreen temperature, eight cold runs | 6 of 8 within 3 C | 4 of 8, **fail**; all eight within 1.5 C once the outside temperature was corrected, not scored |
 | Cooling power, the same two cars | three quarters within 30% | 2 of 3, **fail** |
 | Cooling power of six other cars | four within 30% | all six, **pass**, but it barely tells cars apart |
 | Heat loss of a second BMW i3 | within 25% | **withdrawn**: that car very probably has a heat pump |
@@ -123,4 +125,4 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`, `python v0_9_3.py`, `python v0_10.py`, `python v0_11.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`, `python v0_9.py`, `python v0_9_1.py`, `python v0_9_2.py`, `python v0_9_3.py`, `python v0_10.py`, `python v0_11.py`, `python v0_12.py`

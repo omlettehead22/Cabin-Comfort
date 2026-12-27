@@ -9,7 +9,7 @@ flowchart LR
   C --> D["v0.8<br/>Six more cars<br/><i>heating differs by heater type</i>"]
   D --> E["v0.9<br/>Newer cars with measured<br/>cabin temperature<br/><i>cars take over an hour to warm</i>"]
   E --> P["v0.10 and v0.11<br/>Recirculation planner,<br/>savings matched to two vehicles"]
-  P --> F2["v0.12<br/>Windscreen fogging<br/><b>next</b>"]
+  P --> F2["v0.12<br/>Windscreen misting<br/><i>glass temperature measured</i>"]
   F2 --> F["v1.0<br/>Model checker"]
   F --> G["Show it to engineers"]
 ```
@@ -33,6 +33,7 @@ flowchart LR
 | v0.9.3 | Is the recirculation saving believable? | 35%, inside the 24-49% that measured airflow allows. Lowered to 22% in v0.11 |
 | v0.10 | How long should you recirculate? | A planner page. At 0 C alone: 5 minutes in 10, 75 to 79 miles. Automatic switching reaches 82 (v0.11 figures) |
 | v0.11 | Do real vehicles save that much? | No. Two saved 25-30% where we said 43%. Corrected: 22% for a driver alone at 0 C |
+| v0.12 | When does the windscreen mist? | Glass sits 16% of the way to cabin temperature, measured. Three of four checks failed first, because the lab's air sensor reads warm at speed |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -40,7 +41,6 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 
 | Version | What it adds | Done when |
 |---|---|---|
-| v0.12, next | Windscreen fogging, the weakest part of the planner | fogging is predicted against published measurements, pass or fail |
 | If a car turns up | Recirculation measured, on and off: [the plan](docs/recirculation-experiment.md) | our model predicts the saving within 10 points |
 | Next | Argonne's answer on commercial use: [permissions](docs/data-permissions.md) | written reply |
 | v1.0 | A working checker (the planner half is done, v0.10): upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
@@ -75,6 +75,6 @@ PackTherm comes first; this is a side project.
 | The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
 | Which heater does what | [docs/heaters.md](docs/heaters.md) |
-| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py`, `v0_9_2.py`, `v0_9_3.py`, `v0_10.py`, `v0_11.py` |
+| To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py`, `v0_9.py`, `v0_9_1.py`, `v0_9_2.py`, `v0_9_3.py`, `v0_10.py`, `v0_11.py`, `v0_12.py` |
 | The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py`, `instrumented.py` and `warmup.py` (v0.9) |
 | Checks on the code | `tests/` |

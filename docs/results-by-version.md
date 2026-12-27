@@ -2,6 +2,16 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.12: windscreen temperature (failed three of four)
+| Check | Result |
+|---|---|
+| 20% guess within 3 C on 6 of 8 runs | 4 of 8, **fail** |
+| Formula with speed | 5 of 8, **fail** |
+| Fitted on one day, used on another | 2.4 C, **fail** |
+| 50% recirculation against MAHLE's Bolt | 15% against 17%, **pass** |
+
+The failures came from the lab's air sensor reading 3-6 C warm at speed. [Details](v0.12-explained.md).
+
 ## v0.11: recirculation against two measured vehicles
 | Check | Result |
 |---|---|

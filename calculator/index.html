@@ -107,7 +107,7 @@ dt{font-weight:600}dd{margin:0}dd b{font-size:20px;font-weight:800}.bad{color:li
 <section class="trust"><div class="in">
  <h2>Trust the direction, not the exact number</h2>
  <p><strong>Calculated, then corrected to real vehicles.</strong> With the air fully recirculated, heating used 25% less in a truck cab and 25% to 30% less in a parked Nissan Leaf. Our own calculation said 43%, so winter savings here are scaled down to match. <strong>Summer savings are scaled down too</strong>, to match a Toyota Prius and a Nissan Leaf. Two vehicles each is thin evidence, and computer studies often claim more.</p>
- <p><strong>Heat needed.</strong> This page uses 80 W per degree in town and 92 W on the open road, measured on two cars once fully warm. At a steady 65 mph they needed 99 to 115 W, so motorway range is worse than shown.</p>
+ <p><strong>Heat needed.</strong> This page uses 80 W per degree in town and 87 W on the open road, measured on two cars once fully warm. At a steady 65 mph they needed 83 to 97 W.</p>
  <p><strong>Cold weather is worse than shown.</strong> Against lab tests of a BMW i3 in town, this model used 5% too little energy at 2 °C, 16% at −7 °C and 25% at −18 °C. Cold tyres, battery and air are left out. That car very probably had a heat pump, so expect a bigger gap with a plain heater.</p>
  <p><strong>Summer was closer.</strong> In a hot lab the cooling estimate was within about a third for seven cars, but missed one of two newer cars by nearly half.</p>
  <p><strong>What it covers.</strong> A cabin already warm or cool, in a car like a 2014 BMW i3 with a full 18.5 kWh battery and the heater you choose. Comfort is the PMV score, which was made for steady rooms and ignores direct sun on your skin.</p>
@@ -130,7 +130,7 @@ dt{font-weight:600}dd{margin:0}dd b{font-size:20px;font-weight:800}.bad{color:li
 // A copy of cabin/current.py. tests/test_v07.py checks that both give the same answers.
 const RHO_CP = 1.2 * 1.006, CO2_PERSON = 18.75 / 3600, WATER = 50 / 3600, WALLS = 36;
 const DRIVE = {city: [155.55576836979498, 19.516443233695348], open: [185.4147735491256, 48.248421445404546]};
-const BATTERY = 18500, WINTER_WALLS = {city: 41, open: 53}, SUMMER_SAVING = .46, WINTER_SAVING = .62;
+const BATTERY = 18500, WINTER_WALLS = {city: 41, open: 48}, SUMMER_SAVING = .46, WINTER_SAVING = .62;
 // Heat per unit of electricity for a heat pump, by outside temperature. Same numbers as cabin/heaters.py.
 const PUMP_T = [-18, -10, -7, 0], PUMP_LOW = [1, .80, 1.09, 1.53], PUMP_HIGH = [1, 1.93, 2.10, 3.33];
 const PUMP = {low: PUMP_LOW, high: PUMP_HIGH, mid: PUMP_LOW.map((a, i) => (a + PUMP_HIGH[i]) / 2)};
@@ -142,7 +142,7 @@ function heatPerUnit(heater, out, which = 'mid') {
 const saturation = T => { const p = 610.94 * Math.exp(17.625 * T / (T + 243.04)); return 622 * p / (101325 - p); };
 const humidity = (T, rh) => { const e = saturation(T), p = rh * e * 101325 / (622 + e); return 622 * p / (101325 - p); };
 const dewPoint = w => { const x = Math.log(w * 101325 / (622 + w) / 610.94); return 243.04 * x / (17.625 - x); };
-const glass = (out, air) => out + (air - out) * 0.2;
+const glass = (out, air) => out + (air - out) * 0.16; // measured on a Chevrolet Bolt windscreen
 const freshMax = total => (total - WALLS) / RHO_CP;
 const shareForCO2 = (people, limit = 1000) => Math.max(0, 1 - people * CO2_PERSON / ((limit - 420) * 1e-6) / freshMax(75));
 
@@ -254,7 +254,7 @@ function draw() {
     ['CO2', `<b class="${stale ? 'bad' : ''}">${n0(you.co2)} ppm</b> ${you.co2 > 2000 ? 'Very stale. Let more fresh air in.' : stale ? 'Above the 1,000 ppm limit used here.' : 'Within the 1,000 ppm limit used here.'}`],
     ['Comfort', `<b>${feel(you.pmv)}</b> PMV ${you.pmv.toFixed(1).replace('-', '−')}, where 0 is just right. Assumes ${hot ? 'summer clothes' : 'indoor winter clothes, no coat'}.`],
     hot ? ['Moisture', `<b>${n0(you.moisture)} W</b> of the cooling goes on drying the air.`]
-        : ['Windows', you.fog < 0 ? '<b class="bad">Likely to fog</b> The side glass is colder than the dew point of the cabin air.' : `<b>Clear</b> The side glass is ${you.fog.toFixed(1)} °C above fogging.`],
+        : ['Windows', you.fog < 0 ? '<b class="bad">Likely to fog</b> The windscreen is colder than the dew point of the cabin air.' : `<b>Clear</b> The windscreen is ${you.fog.toFixed(1)} °C above fogging.`],
     ['CO2 limit', `With ${st.people} ${st.people === 1 ? 'person' : 'people'} you can recirculate up to <b>${Math.floor(100 * shareForCO2(st.people))}%</b>.`]];
   $('facts').innerHTML = facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }

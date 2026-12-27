@@ -5,7 +5,7 @@ from cabin.warmup import LOSS, drive
 
 def test_winter_by_hand():
     assert run(0)["power"] == pytest.approx(80 * 22)
-    assert run(0, road="open")["power"] == pytest.approx(92 * 22)
+    assert run(0, road="open")["power"] == pytest.approx(87 * 22)
     assert run(0, recirculated=.5)["heat"] == pytest.approx((41 + 39 * (1 - .62 * .5)) * 22)
     assert run(0, people=3)["heat"] == pytest.approx(80 * 22 - 150)
 

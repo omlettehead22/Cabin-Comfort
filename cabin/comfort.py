@@ -8,7 +8,7 @@ def pmv(air, radiant, air_speed, rh, met, clo):
                              limit_inputs=False, round_output=False).pmv)
 
 
-def comfort(air, outside, rh, clo, met=1.2, air_speed=0.1):
+def comfort(air, outside, rh, clo, met=1.2, air_speed=0.1, glass=.2):
     """PMV for a driver, with 30% of the surroundings being window glass. rh is 0-1."""
-    radiant = 0.7 * air + 0.3 * glass_temperature(outside, air)
+    radiant = 0.7 * air + 0.3 * glass_temperature(outside, air, glass)
     return pmv(air, radiant, air_speed, 100 * rh, met, clo)

@@ -41,6 +41,9 @@ What each licence allows: [data-permissions.md](data-permissions.md)
    Atmospheric Environment. doi:10.1016/j.atmosenv.2017.04.014
 13. Dvorak D, et al. (2025). Experimental Performance Investigation of an Air-Air Heat Exchanger and Improved Insulation for Electric Truck Cabins.
    World Electric Vehicle Journal 16(3), 129. doi:10.3390/wevj16030129. CC BY 4.0. Read through an automatic summary of the full text.
+14. MAHLE wind-tunnel tests of a Chevrolet Bolt (SAE WCX 2021 presentation), reported in Mobility Engineering Technology, "Solving the EV Range Vs. HVAC Dilemma".
+   https://www.mobilityengineeringtech.com/component/content/article/44764-sae-ma-06696. A magazine report, not the paper itself.
+15. US patent 6,155,061. Method of determining windshield fogging based on inference from presence of rain.
 
 9, 10 and 12 were not read in full: their numbers come from abstracts and other papers' or websites' quotations.
 

@@ -2,6 +2,12 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.12, 27 Dec 2026: windscreen misting
+- [Test](docs/v0.12-test.md) written before reading a windscreen sensor we had missed in the Bolt data. Three of four checks failed.
+- Found out why: above 60 mph the lab's outside-air sensor reads 3-6 C warm on both cars. With the cars' own sensors the glass sits 16% of the way to cabin temperature at any speed.
+- The planner uses the measured glass and recirculates less in frost. Open-road heat need corrected from 92 to 87 W per C; motorway is no longer much worse.
+- Passed: at 50% recirculation we calculate 15% saved, MAHLE measured 17% on a Bolt. [In plain words](docs/v0.12-explained.md).
+
 ## v0.11, 27 Dec 2026: winter savings corrected
 - Found a second vehicle measured with recirculation on and off. Both saved 25-30% with all air recirculated; we calculated 43%. Winter savings are now scaled by 0.62:
   22% for a driver alone at 0 C (was 35%), 14% for two (was 23%). [In plain words](docs/v0.11-explained.md).
