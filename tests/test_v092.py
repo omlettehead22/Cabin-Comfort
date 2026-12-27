@@ -6,7 +6,7 @@ from cabin.warmup import LOSS, drive
 def test_winter_by_hand():
     assert run(0)["power"] == pytest.approx(80 * 22)
     assert run(0, road="open")["power"] == pytest.approx(92 * 22)
-    assert run(0, recirculated=.5)["heat"] == pytest.approx((41 + 19.5) * 22)
+    assert run(0, recirculated=.5)["heat"] == pytest.approx((41 + 39 * (1 - .62 * .5)) * 22)
     assert run(0, people=3)["heat"] == pytest.approx(80 * 22 - 150)
 
 
@@ -31,5 +31,5 @@ def test_thermostat_settles_at_the_steady_heat():
 def test_a_car_is_never_sealed():  # v0.9.3
     from cabin.current import LEAK, fresh_flow
     assert fresh_flow(1) == LEAK and fresh_flow(0) == pytest.approx(39 / 1.2072)
-    assert run(0, recirculated=1)["heat"] == pytest.approx((41 + 1.2072 * LEAK) * 22)
+    assert run(0, recirculated=1)["heat"] == pytest.approx((41 + 39 * (1 - .62 * (1 - LEAK / fresh_flow(0)))) * 22)
     assert run(0, recirculated=1)["co2"] == pytest.approx(420 + 18.75 / 3600 / LEAK * 1e6, rel=1e-3)

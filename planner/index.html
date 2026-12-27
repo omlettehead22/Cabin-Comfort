@@ -107,11 +107,11 @@ tr.pick i{background:var(--acc)}
 </style>
 <section class="trust"><div class="in">
  <h2>What this is based on</h2>
- <p><strong>Calculated, not measured on the road.</strong> The CO2 and airflow figures broadly agree with published measurements in real cars. The miles saved are less certain: airflow measured in real cars allows a heating saving of 24% to 49% for a driver alone, where this page says 35% in town. Summer savings are scaled to match two real cars.</p>
- <p><strong>Window fogging is the weakest part.</strong> The page asks for side glass 2 °C above the point where it mists. It does not model the windscreen, wet coats or snow on shoes. One published test found over half the glass fogged at 50% recirculation at −10 °C, so in hard frost recirculate less than this.</p>
+ <p><strong>Calculated, then corrected to real vehicles.</strong> With the air fully recirculated, heating used 25% less in a truck cab and 25% to 30% less in a parked Nissan Leaf. Our own calculation said 43%, so the miles gained here are scaled down to match. Summer is scaled the same way. Two vehicles each is thin evidence.</p>
+ <p><strong>Window fogging is the weakest part.</strong> The page asks for side glass 2 °C above the point where it mists. It does not model the windscreen, wet coats or snow on shoes. One detailed computer study had over half the glass fogged at 50% recirculation at −10 °C, so in hard frost recirculate less than this.</p>
  <p><strong>How it decides.</strong> It takes the most recirculation that keeps CO2 under your limit and the side glass clear, then finds how many whole minutes in every ten a plain on/off button can stay on. Ten minutes is about as often as a driver would bother. Switching faster stops the air going stale between presses, so an automatic system can recirculate more. If that saves under a tenth of a mile, it says not to bother.</p>
  <p><strong>What it assumes.</strong> A cabin already warm or cool, 3,000 litres of air, 32 litres of fresh air a second with recirculation off and 4 still leaking in with it on, in a car like a 2014 BMW i3. A small car with a quiet fan needs shorter spells.</p>
- <p><strong>Heat recovery</strong> means a device that warms the incoming air with the outgoing air. Our figure gets back 41% of that heat, which is what a supplier's claim of 20% less heating energy at −7 °C works out to in this model. We have not tested one.</p>
+ <p><strong>Heat recovery</strong> means a device that warms the incoming air with the outgoing air. Our figure gets back 69% of that heat, as one did in a truck cab at −7 °C, with fresh air for two people. That works out at 21% less heating energy, close to the 20% a car supplier claims for its own.</p>
 </div></section>
 <div class="in" style="padding-block:22px 28px"><p style="font-size:14px;max-width:90ch">This data is from the Downloadable Dynamometer Database and was generated at the Advanced Mobility Technology Laboratory (AMTL) at Argonne National Laboratory under the funding and guidance of the U.S. Department of Energy (DOE). Driving and heating data also from Steinstraeter, Buberger and Trifonov, TU Munich, CC BY 4.0, doi:10.21227/6jr9-5235.</p></div>
 </main>
@@ -120,7 +120,7 @@ tr.pick i{background:var(--acc)}
 // A copy of cabin/current.py. tests/test_v07.py checks that both give the same answers.
 const RHO_CP = 1.2 * 1.006, CO2_PERSON = 18.75 / 3600, WATER = 50 / 3600, WALLS = 36;
 const DRIVE = {city: [155.55576836979498, 19.516443233695348], open: [185.4147735491256, 48.248421445404546]};
-const BATTERY = 18500, WINTER_WALLS = {city: 41, open: 53}, SUMMER_SAVING = .46;
+const BATTERY = 18500, WINTER_WALLS = {city: 41, open: 53}, SUMMER_SAVING = .46, WINTER_SAVING = .62;
 // Heat per unit of electricity for a heat pump, by outside temperature. Same numbers as cabin/heaters.py.
 const PUMP_T = [-18, -10, -7, 0], PUMP_LOW = [1, .80, 1.09, 1.53], PUMP_HIGH = [1, 1.93, 2.10, 3.33];
 const PUMP = {low: PUMP_LOW, high: PUMP_HIGH, mid: PUMP_LOW.map((a, i) => (a + PUMP_HIGH[i]) / 2)};
@@ -155,7 +155,7 @@ function pmv(ta, tr, vel, rh, met, clo) { // ISO 7730
 function run(s, o = {total: 75, scale: 1, aperture: 1, cop: 2.9}) {
   s = {...s, recirc: Math.min(s.recirc, 1 - 4 / freshMax(75))}; // 4 L/s always leaks in
   const aired = freshMax(s.summer ? o.total : 75) * (1 - s.recirc); // sets the CO2
-  const fresh = s.summer ? freshMax(o.total) * (1 - SUMMER_SAVING * s.recirc) : aired * (o.scale || 1), dT = s.summer ? s.out - s.set : s.set - s.out;
+  const fresh = s.summer ? freshMax(o.total) * (1 - SUMMER_SAVING * s.recirc) : freshMax(75) * (1 - WINTER_SAVING * s.recirc) * (o.scale || 1), dT = s.summer ? s.out - s.set : s.set - s.out;
   const r = {walls: (s.summer ? WALLS : WINTER_WALLS[s.road] * (o.scale || 1)) * dT, fresh: RHO_CP * fresh * dT, moisture: 0, sun: 0, people: 0};
   let rhIn = .5;
   if (s.summer) {
@@ -178,7 +178,7 @@ function run(s, o = {total: 75, scale: 1, aperture: 1, cop: 2.9}) {
 </script>
 <script id="plan">
 // A copy of cabin/planner.py. tests/test_planner.py checks that both give the same answers.
-const LEAK = 4, FOG_SAFETY = 2, CABIN_AIR = 3000, RECOVERY = .41, WORTH_IT = .1, FULL = freshMax(75), MOST = 1 - LEAK / FULL;
+const LEAK = 4, FOG_SAFETY = 2, CABIN_AIR = 3000, RECOVERY = .69, WORTH_IT = .1, FULL = freshMax(75), MOST = 1 - LEAK / FULL;
 const fogMargin = (out, set, added) => glass(out, set) - dewPoint(.8 * saturation(out) + added);
 const waterAllowed = (out, set) => saturation(glass(out, set) - FOG_SAFETY) - .8 * saturation(out);
 function peak(on, source) { // highest level with the button on for `on` minutes in every ten
@@ -200,7 +200,7 @@ function plan(q) { // q: {out, set, people, road, heater, limit, rh, sun}
   const options = [steady('none', 0), option('button', 1 - (minutes * LEAK + (10 - minutes) * FULL) / 10 / FULL, 420 + peak(minutes, gas) * 1e6, peak(minutes, wet)),
     steady('plan', share), steady('full', MOST)], [wh, mph] = DRIVE[q.road];
   if (!summer) {
-    const heat = Math.max(0, (WINTER_WALLS[q.road] + 39 * (1 - RECOVERY)) * (q.set - q.out) - 75 * (q.people - 1));
+    const heat = Math.max(0, (WINTER_WALLS[q.road] + 39 * (1 - WINTER_SAVING * RECOVERY)) * (q.set - q.out) - 75 * (q.people - 1));
     options.push({...options[0], name: 'recovery', miles: BATTERY / (wh + heat / heatPerUnit(q.heater, q.out) / mph)});
   }
   return {share, stop, minutes, enough, off: BATTERY / wh, options};

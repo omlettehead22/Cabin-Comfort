@@ -1,5 +1,7 @@
 # One-day test: measure the recirculation saving on a real car
 
+> **On hold:** no car is available. v0.11 uses published measurements instead.
+
 We found no data, free to use in a product, with the same electric car heated with recirculation on and off.
 
 **You need:** one electric car, a CO2 logger, a temperature logger (inside and outside), and a way to read heater or battery power

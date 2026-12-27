@@ -2,6 +2,15 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.11: recirculation against two measured vehicles
+| Check | Result |
+|---|---|
+| Heating saved with all air recirculated | calculated 43%, measured 25% (truck) and 25-30% (Leaf): **too high** |
+| After scaling by 0.62, Wei 2023 at 70% | 21% against 25% (34% before) |
+| After scaling by 0.62, MAHLE heat recovery | 21% against 20% (34% before) |
+
+Published numbers were read first, so none of this is a blind test. [Details](v0.11-explained.md).
+
 ## v0.10: recirculation planner
 | Check | Result |
 |---|---|

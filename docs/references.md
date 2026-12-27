@@ -39,6 +39,8 @@ What each licence allows: [data-permissions.md](data-permissions.md)
    Environmental Science & Technology 45, 3569-3575. doi:10.1021/es103897u
 12. Jung H, Grady ML, Victoroff T, et al. (2017). Simultaneously reducing CO2 and particulate exposures via fractional recirculation of vehicle cabin air.
    Atmospheric Environment. doi:10.1016/j.atmosenv.2017.04.014
+13. Dvorak D, et al. (2025). Experimental Performance Investigation of an Air-Air Heat Exchanger and Improved Insulation for Electric Truck Cabins.
+   World Electric Vehicle Journal 16(3), 129. doi:10.3390/wevj16030129. CC BY 4.0. Read through an automatic summary of the full text.
 
 9, 10 and 12 were not read in full: their numbers come from abstracts and other papers' or websites' quotations.
 

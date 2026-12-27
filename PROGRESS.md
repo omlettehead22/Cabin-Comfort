@@ -2,6 +2,12 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.11, 27 Dec 2026: winter savings corrected
+- Found a second vehicle measured with recirculation on and off. Both saved 25-30% with all air recirculated; we calculated 43%. Winter savings are now scaled by 0.62:
+  22% for a driver alone at 0 C (was 35%), 14% for two (was 23%). [In plain words](docs/v0.11-explained.md).
+- The corrected model gives 21% for heat recovery, against MAHLE's claimed 20%. The old one gave 34%.
+- Corrected: a fogging result we called a test was a simulation.
+
 ## v0.10, 27 Dec 2026: recirculation planner
 - New page, [planner/index.html](planner/index.html): how many minutes in ten to recirculate, held back by CO2 and window fogging. [In plain words](docs/v0.10-explained.md).
 - Found that switching speed matters: at 0 C a driver alone saves 23% with a button pressed every ten minutes, 35% if the car switches every minute. The earlier

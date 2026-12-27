@@ -1,4 +1,4 @@
-"""The current best model in one place (v0.9.3). The calculator is a copy of this; tests/test_v07.py checks they agree.
+"""The current best model in one place (v0.11). The calculator is a copy of this; tests/test_v07.py checks they agree.
 Older versions keep their own settings so their results can still be rerun."""
 from cabin.comfort import comfort
 from cabin.cooling import Summer, load
@@ -13,6 +13,7 @@ FRESH_MODE = (41.0, 136.0)                # L/s, fresh-air mode (Hudda and Fruin
 FAN_HIGH = (62.5, 83.3)                   # L/s, six parked cars, second-highest fan (Knibbs 2009)
 CO2_ROOM = 1000                           # ppm
 WALLS = {"city": 41.0, "open": 53.0}      # W per C: totals of 80 in town and 92 at 48 mph, measured on the Leaf Plus and Bolt
+WINTER_SAVING = 0.62                      # full recirculation saved 25% (truck, Dvorak 2025) and 25-30% (Leaf, Russi 2022); we calculate 43%
 SUMMER_SAVING = 0.46                      # two real cars saved 0.48 and 0.44 of what the v0.5 model calculates
 COOLING_PER_UNIT = 2.9
 BATTERY = 18500.0                         # Wh, and driving energy, BMW i3 2014
@@ -26,13 +27,12 @@ def fresh_flow(recirculated):
 
 
 def run(outside, inside=22.0, summer=False, recirculated=0.0, people=1, road="city", heater="electric", rh=0.5, sun=0.0):
-    fresh = fresh_flow(recirculated)
     recirculated = min(recirculated, 1 - LEAK * RHO_CP / FRESH)
     if summer:
         heat = load(Cabin(), Summer(outside, rh, sun), SUMMER_SAVING * recirculated, people, inside=inside)["total"]
         power, cabin_rh, clo = max(heat, 0) / COOLING_PER_UNIT, 0.5, 0.5
     else:
-        heat = max((WALLS[road] + RHO_CP * fresh) * (inside - outside) - PERSON_HEAT * (people - 1), 0)
+        heat = max((WALLS[road] + FRESH * (1 - WINTER_SAVING * recirculated)) * (inside - outside) - PERSON_HEAT * (people - 1), 0)
         air = settled(Cabin(), outside, recirculated, people, inside)
         power, cabin_rh, clo = electricity(heat, heater, outside), min(air["water"] / saturation(inside), 1), 1.0
     wh, mph = DRIVE[road]

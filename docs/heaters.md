@@ -8,7 +8,7 @@
 | Measured at -7 C, about an hour in | 88-112 W of electricity per degree | 29-72 W per degree |
 | Measured at -7 C, fully warm | 79 W (Bolt) | 48 W (Leaf Plus) |
 | 0 C city range, fresh air | 75 miles | 96 miles (86 to 101) |
-| 0 C city range, 72% recirculated | 86 miles | 103 miles (95 to 107) |
+| 0 C city range, 72% recirculated | 82 miles | 100 miles (92 to 105) |
 
 Range rows use the i3's battery and driving energy, a driver alone and 80 W of heat per degree (v0.9.2).
 

@@ -1,7 +1,7 @@
 """How much air should you recirculate? The most that keeps CO2 and window fogging within limits.
 planner/index.html is a copy of this; tests/test_planner.py checks that both agree."""
 import math
-from cabin.current import BATTERY, DRIVE, FRESH, LEAK, WALLS, fresh_flow, run
+from cabin.current import BATTERY, DRIVE, FRESH, LEAK, WALLS, WINTER_SAVING, fresh_flow, run
 from cabin.heaters import electricity
 from cabin.range import miles
 from cabin.recirculation import (CO2_OUTSIDE, CO2_PERSON, OUTSIDE_RH, PERSON_HEAT, WATER_PERSON, dew_point,
@@ -9,7 +9,7 @@ from cabin.recirculation import (CO2_OUTSIDE, CO2_PERSON, OUTSIDE_RH, PERSON_HEA
 
 FOG_SAFETY = 2.0     # C the side glass must stay above the dew point
 CABIN_AIR = 3000.0   # litres
-RECOVERY = 0.41      # share of the air's heat recovered; what MAHLE's claimed 20% saving means in our model
+RECOVERY = 0.69      # share of the air's heat a heat exchanger recovered, net of its fans, in a truck cab (Dvorak 2025)
 WORTH_IT = 0.1       # miles; below this saving the answer is not to recirculate
 MOST = 1 - LEAK / fresh_flow(0)
 
@@ -65,7 +65,7 @@ def plan(outside, inside=22.0, people=1, road="city", heater="electric", limit=1
                       peak(minutes, people * WATER_PERSON) / 1.2e-3),
                steady("plan", share), steady("full", MOST)]
     if not summer:
-        heat = max((WALLS[road] + FRESH * (1 - RECOVERY)) * (inside - outside) - PERSON_HEAT * (people - 1), 0)
+        heat = max((WALLS[road] + FRESH * (1 - WINTER_SAVING * RECOVERY)) * (inside - outside) - PERSON_HEAT * (people - 1), 0)
         wh, mph = DRIVE[road]
         options.append(dict(options[0], name="recovery", miles=miles(BATTERY, wh, electricity(heat, heater, outside), mph)))
     wh, mph = DRIVE[road]

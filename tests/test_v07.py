@@ -47,7 +47,7 @@ def test_page_reproduces_the_readme_table():  # G2
     base = dict(set=22, rh=.45, sun=850, people=1)
     cases = [dict(base, summer=False, out=0, recirc=q, road=road) for q in (0, r) for road in ("city", "open")]
     cases += [dict(base, summer=True, out=35, set=22.2, recirc=q, road=road) for q in (0, r) for road in ("city", "open")]
-    assert [round(x["miles"]) for x in page(cases)] == [75, 81, 86, 86, 91, 91, 95, 92]
+    assert [round(x["miles"]) for x in page(cases)] == [75, 81, 82, 84, 91, 91, 95, 92]
 
 
 def test_page_heat_pump_matches_python():  # v0.8.2
