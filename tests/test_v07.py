@@ -58,3 +58,12 @@ def test_page_reproduces_the_readme_table():  # G2
     cases = [dict(base, summer=False, out=0, recirc=q, road=road) for q in (0, r) for road in ("city", "open")]
     cases += [dict(base, summer=True, out=35, set=22.2, recirc=q, road=road) for q in (0, r) for road in ("city", "open")]
     assert [round(x["miles"]) for x in page(cases)] == [77, 84, 89, 89, 91, 91, 99, 93]
+
+
+def test_page_heat_pump_matches_python():  # v0.8.2
+    from cabin.heaters import electricity
+    for out in (-25, -18, -12, -8.5, -7, -3, 0, 9):
+        s = dict(summer=False, out=out, set=22, rh=.5, sun=0, people=1, recirc=.4, road="city")
+        heat = settled(Cabin(), out, .4)["heat"]
+        got = page([s, dict(s, heater="pump")])
+        assert got[0]["power"] == pytest.approx(heat) and got[1]["power"] == pytest.approx(electricity(heat, "heat pump", out))

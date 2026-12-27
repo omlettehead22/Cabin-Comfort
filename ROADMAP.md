@@ -23,6 +23,8 @@ flowchart LR
 | v0.6 | What is that in miles and comfort? | 0 C cuts city range from 119 to 77 miles; recirculation returns 12 |
 | v0.7 | Can anyone try it? | Yes, a one-page calculator that matches the Python model |
 | v0.8 | Do the numbers hold for other cars? | Heating no (2 of 3 checks failed), cooling roughly |
+| v0.8.2 | Does knowing the heater type help? | A little: typical error 33% to 28% |
+| v0.8.3 | Do published studies agree on savings? | Winter yes (26-48%, ours 38%), summer no: two cars saved half as much |
 
 ## Where it is going
 **A tool for engineers who build cabin recirculation and comfort models:** bring your model's predictions, see how
@@ -31,6 +33,7 @@ accurate they are against real cars, and where they go wrong. It sits beside ful
 | Version | What it adds | Done when |
 |---|---|---|
 | v0.9 | Newer Argonne tests (Leaf Plus, Bolt, Model 3), where cabin temperature was measured | cabin temperature and heating power are checked on at least two more cars, with heat pumps and plain heaters modelled separately |
+| v0.9 also | Summer savings | the model's fresh-air share in summer is reworked and tested on cars not yet used |
 | v1.0 | Working checker: upload predictions, get errors by condition, beside our own model | it runs end to end on someone else's model format |
 | After | Show it to engineers, then build around what they say | someone uses it twice without being asked |
 
@@ -56,6 +59,7 @@ PackTherm comes first; this is a side project.
 | The original plan and data sources | [docs/design.md](docs/design.md) |
 | The papers and data behind it | [docs/references.md](docs/references.md) |
 | The charts | `figures/` |
+| Which heater does what | [docs/heaters.md](docs/heaters.md) |
 | To rerun a version | `v0_1.py` to `v0_6.py`, `v0_8.py` |
-| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars) |
+| The physics | `cabin/`: `recirculation.py` (winter), `cooling.py` (summer), `range.py`, `comfort.py`, `cars.py` (the seven lab cars), `heaters.py` |
 | Checks on the code | `tests/` |

@@ -2,6 +2,13 @@
 
 Every check, passed or failed, newest first. The short version is in the [README](../README.md).
 
+## v0.8.1 to v0.8.3: fixes, heater choice and published savings
+| Update | What changed |
+|---|---|
+| v0.8.1 | Winter heating now counts the warmth of extra passengers (75 W each), as summer already did. Withdrew "savings are probably too high" for winter: it rested on one car. Noted that the plain-heater cars may also have been heating their batteries |
+| v0.8.2 | [Heater types](heaters.md): choose plain electric or heat pump, in the model and the calculator |
+| v0.8.3 | [Savings compared with six published studies](v0.8.3-explained.md): winter in the middle, summer about twice two real cars |
+
 ## v0.8: six more cars (failed two of three checks)
 ![v0.8](../figures/v0.8.png)
 
@@ -72,7 +79,7 @@ Humid weather gains most, because drying fresh air takes more energy than coolin
 the cabin only; if the battery shares the compressor, the measured 651 W includes that.
 
 ## v0.4: what does recirculating cabin air save in winter?
-**About 38% of heating power for a driver alone, 23% with two people, and nothing with four**, if CO2 is to stay
+**About 38% of heating power for a driver alone, 24% with two people, and nothing with four**, if CO2 is to stay
 at or below 1000 ppm. This is a calculation for 0 C outside and 22 C inside, not a measurement.
 
 ![v0.4](../figures/v0.4.png)
@@ -80,9 +87,11 @@ at or below 1000 ppm. This is a calculation for 0 C outside and 22 C inside, not
 | People | Air recirculated | Heating power, once settled | Saving | Saving over a 30-min cold trip |
 |---|---|---|---|---|
 | 1 | 72% | 1650 to 1030 W | 38% | 27% |
-| 2 | 44% | 1650 to 1269 W | 23% | 16% |
-| 3 | 17% | 1650 to 1507 W | 9% | 6% |
-| 4 | 0% | 1650 W | 0% | 0% |
+| 2 | 44% | 1575 to 1194 W | 24% | 17% |
+| 3 | 17% | 1500 to 1357 W | 10% | 7% |
+| 4 | 0% | 1425 W | 0% | 0% |
+
+*(Corrected in v0.8.1: extra passengers' body heat is now counted.)*
 
 With four people CO2 settles slightly over the limit (about 1070 ppm) even on full fresh air.
 

@@ -1,50 +1,53 @@
 # What does comfort in a car cabin cost?
 
-**At 0 C, heating a BMW i3 with a plain electric heater cuts its city range from about 119 to 77 miles. Reusing cabin air instead of
-heating fresh air gives up to about 12 of those miles back.** For a driver alone; calculated, and measurements on another car suggest the
-real gain is smaller.
+**At 0 C, heating a small electric car can cut its city range from about 119 miles to 77 with a plain electric heater, or 97 with a
+heat pump. Reusing cabin air gives back about 12 or 7 of those miles.** For a driver alone, calculated for a BMW i3-sized battery.
 
-A rebuild of my 2024 undergraduate thesis, checked against seven real electric cars. **Work in progress: v0.8 done, v0.9 next.**
+A rebuild of my 2024 undergraduate thesis, checked against seven real electric cars. **Work in progress: v0.8.3 done, v0.9 next.**
 Built with AI assistance.
 
 ![Range and comfort](figures/v0.6.png)
 
 **Try it:** download [calculator/index.html](calculator/index.html) and open it in a browser. No installation.
 
-## Newest finding: one car does not speak for the others (v0.8)
-![Seven cars](figures/v0.8.png)
-
-At -7 C, seven electric cars used from 29 to 112 W of electricity per degree of heating. Heat-pump cars used 29-60 W, plain
-electric heaters 89-112 W. Our 75 W fits only one of the six new cars within 25%. As a rough guide, the 77 miles below would
-be about 67 with these cars' typical plain heater and 90 with a typical heat pump. Cooling power was within 27% for all six.
-[In plain words](docs/v0.8-explained.md).
-
 ## Results
-These are for one car: a BMW i3 with a plain electric heater.
 
 **Driving range, driver alone, cabin already warm or cool**
 
 | Conditions | Climate power | City range | Open-road range |
 |---|---|---|---|
 | Heating and cooling off | 0 W | 119 miles | 100 miles |
-| 0 C, fresh air | 1650 W | 77 | 84 |
-| 0 C, 72% of air recirculated | 1030 W | 89 | 89 |
+| 0 C, plain electric heater, fresh air | 1650 W | 77 | 84 |
+| 0 C, plain electric heater, 72% of air recirculated | 1030 W | 89 | 89 |
+| 0 C, heat pump, fresh air | 680 W | 97 | 93 |
+| 0 C, heat pump, 72% recirculated | 420 W | 104 | 95 |
 | 35 C and sunny, fresh air | 911 W | 91 | 91 |
 | 35 C and sunny, 72% recirculated | 607 W | 99 | 93 |
 
+[How the two heaters differ, and which cars have them](docs/heaters.md).
+
 **What recirculation saves** while keeping CO2 at or below 1000 ppm
 
-| Conditions | Driver alone | Two people | Plausible range, driver alone |
-|---|---|---|---|
-| Winter, 0 C | 38% | 23% | 0-63% |
-| Mild, 26 C, 50% humidity | 21% | 12% | 0-43% |
-| Humid, 32 C, 75% | 45% | 27% | 0-68% |
-| Hot, 35 C, 45% | 33% | 20% | 0-58% |
-| Hot and dry, 42 C, 20% | 26% | 16% | 0-51% |
+| Conditions | Driver alone | Two people | Model's own range, driver alone | What published work suggests |
+|---|---|---|---|---|
+| Winter, 0 C | 38% | 24% | 0-63% | 26-48% for a driver alone |
+| Mild, 26 C, 50% humidity | 21% | 12% | 0-43% | about half of ours |
+| Humid, 32 C, 75% | 45% | 27% | 0-68% | about half of ours |
+| Hot, 35 C, 45% | 33% | 20% | 0-58% | about half of ours |
+| Hot and dry, 42 C, 20% | 26% | 16% | 0-51% | about half of ours |
 
-**These are probably too high.** A 2022 study measured a parked Nissan Leaf and found recirculation saved 25-30% of
-heating energy and 20% of cooling energy, where this model would say about 47% and 39%. One run per mode, in different
-conditions, so not a direct test. The seven-car data does not record airflow, so it could not settle this.
+**Winter looks reasonable, summer is probably too high.** Five published heating results fall on both sides of ours. Two real
+cars measured in the heat saved about half of what this model gives for them. [The comparison](docs/v0.8.3-explained.md).
+
+![Published savings beside ours](figures/v0.8.3.png)
+
+**One car does not speak for the others**
+
+![Seven cars](figures/v0.8.png)
+
+At -7 C, seven electric cars used from 29 to 112 W of electricity per degree of heating: 29-60 W with a heat pump, 89-112 W
+with a plain heater. Our heating figure fits only one of the six new cars within 25%, and choosing the heater type helps only a
+little. Cooling power was within 27% for all six. [In plain words](docs/v0.8-explained.md).
 
 **Also found**
 - Staying warm takes about 75 W for each degree above outside, and anywhere from 40 to 97 W between trips.
@@ -58,7 +61,7 @@ conditions, so not a direct test. The seven-car data does not record airflow, so
 |---|---|---|
 | Heater energy per trip, 23 cold-start trips | 20% or less | 16%, **pass** |
 | Total heater energy over those trips | within 10% | 12% too low, **fail** |
-| City energy use in a cold lab, +2, -7 and -18 C | within 15% | -5%, -16%, -25%, **fail** |
+| City energy use in a cold lab, +2, -7 and -18 C | within 15% | -5%, -16%, -25%, **fail** (and that car probably had a heat pump) |
 | Cooling power in a hot lab | within 30% | predicted 827 W, measured 651 W, **pass** |
 | Split of summer heat against a published model | 20-47% each | fresh air 52%, **fail** |
 | Heating power of six other cars, from the i3 figure | four within 25% | one, **fail** |
@@ -70,7 +73,7 @@ conditions, so not a direct test. The seven-car data does not record airflow, so
 
 In short: **the direction is solid, the exact percentages are not.** Real winter range is worse than shown, especially
 below -5 C. The biggest unknown is how much heat leaves with the air and how much through the walls, because no public
-data for this car records airflow. The savings are calculated; nobody has measured them here.
+data for this car records airflow. The savings are calculated; we have not measured them.
 
 ## Why rebuild it
 The original model had reversed heating/cooling signs, a "PMV" that was a straight line on temperature,
@@ -82,7 +85,9 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 - [Results by version](docs/results-by-version.md): every check in detail
 - [Progress log](PROGRESS.md): what changed and when
 - Plain-English explanations: [v0.4 recirculation](docs/v0.4-explained.md), [v0.5 summer](docs/v0.5-explained.md),
-  [v0.6 range and comfort](docs/v0.6-explained.md), [v0.8 seven cars](docs/v0.8-explained.md)
+  [v0.6 range and comfort](docs/v0.6-explained.md), [v0.8 seven cars](docs/v0.8-explained.md),
+  [v0.8.3 other people's models](docs/v0.8.3-explained.md)
+- [Heater types](docs/heaters.md)
 - [References](docs/references.md)
 
 ## Run it
@@ -99,4 +104,4 @@ and a recirculation saving (44%) that compared two different controllers. Its re
 5. `python -m pytest`, `python v0_1.py`, `python v0_2.py`, `python v0_2_diagnosis.py`,
    `python v0_3.py`, `python holding_power.py`,
    `python argonne_check.py`, `python v0_4.py`, `python v0_5.py`, `python v0_6.py`,
-   `python v0_8.py`, `python v0_8_crosscheck.py`
+   `python v0_8.py`, `python v0_8_crosscheck.py`, `python v0_8_2.py`, `python v0_8_3.py`

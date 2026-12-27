@@ -2,6 +2,14 @@
 
 Newest first. Each version has its test written before the result, and failures stay in.
 
+## v0.8.1 to v0.8.3, 27 Dec 2026: tidying up before v0.9
+- **v0.8.1, mistakes fixed.** Winter heating ignored the body heat of extra passengers, which summer counted: with two people the saving
+  goes from 23% to 24%, a driver alone is unchanged. Calling the winter savings "probably too high" rested on one car, so that is withdrawn.
+- **v0.8.2, heater choice.** Pick plain electric or heat pump in the [calculator](calculator/index.html). [Types and cars](docs/heaters.md).
+  It helps a little: typical error at -7 C goes from 33% to 28%.
+- **v0.8.3, published models.** [Compared](docs/v0.8.3-explained.md) our recirculation savings with six studies. Winter: published work
+  suggests 26-48%, ours is 38%. Summer: two measured cars saved about half of what we calculate.
+
 ## v0.8, 27 Dec 2026: six more cars. Failed two of three checks
 - [Test](docs/v0.8-test.md) written before opening the data. The i3's heat loss does not travel: at -7 C cars used 29 to
   112 W per degree, mostly depending on whether they have a heat pump. An unseen car is missed by 47%.

@@ -1,9 +1,8 @@
 """v0.5: settled summer cooling load, split into its parts. Rules: docs/v0.5-test.md."""
 from dataclasses import dataclass
-from cabin.recirculation import RHO_CP, WATER_PERSON, saturation
+from cabin.recirculation import PERSON_HEAT, RHO_CP, WATER_PERSON, saturation
 
 LATENT = 2450.0       # J per g of water condensed
-PERSON_HEAT = 75.0    # W, assumed
 
 
 @dataclass

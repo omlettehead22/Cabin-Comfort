@@ -10,6 +10,7 @@ WATER_PERSON = 50 / 3600        # g/s, assumed
 OUTSIDE_RH = 0.8                # assumed
 H_INSIDE, H_OUTSIDE = 10., 40.  # W/m2 per C at the glass, assumed (town speed, no defrost jet)
 AIR_KG = 3.6
+PERSON_HEAT = 75.0              # W, assumed. The measured loss already includes the driver's, so only extra people count.
 
 
 @dataclass
@@ -56,7 +57,8 @@ def share_for_co2(cabin, people, limit=1000):
 def settled(cabin, outside, recirculated, people=1, target=22.):
     fresh = cabin.fresh_max * (1 - recirculated)
     water = OUTSIDE_RH * saturation(outside) + people * WATER_PERSON / (fresh * 1.2e-3)
-    return dict(heat=(cabin.wall_loss + RHO_CP * fresh) * (target - outside), fresh=fresh,
+    heat = (cabin.wall_loss + RHO_CP * fresh) * (target - outside) - PERSON_HEAT * (people - 1)
+    return dict(heat=max(heat, 0), fresh=fresh,
                 co2=CO2_OUTSIDE + people * CO2_PERSON / fresh * 1e6, water=water,
                 fog_margin=glass_temperature(outside, target) - dew_point(water))
 
@@ -66,6 +68,7 @@ def drive(cabin, outside, recirculated, people=1, minutes=30, target=22., dt=1.0
     n = int(minutes * 60 / dt) + 1
     fresh = cabin.fresh_max * (1 - recirculated)
     loss = cabin.wall_loss + RHO_CP * fresh
+    extra = PERSON_HEAT * (people - 1)
     air, inn, co2, w, heat = (np.empty(n) for _ in range(5))
     air[0] = inn[0] = outside if start is None else start
     co2[0], w[0], heat[0] = CO2_OUTSIDE, OUTSIDE_RH * saturation(outside), 0
@@ -83,7 +86,7 @@ def drive(cabin, outside, recirculated, people=1, minutes=30, target=22., dt=1.0
         g = cabin.interior_ua
         m = g / (k2 + g)
         c = k2 * inn[k - 1] / (k2 + g)
-        air[k] = (k1 * air[k - 1] + heat[k] + loss * outside + g * c) / (k1 + loss + g * (1 - m))
+        air[k] = (k1 * air[k - 1] + heat[k] + extra + loss * outside + g * c) / (k1 + loss + g * (1 - m))
         inn[k] = c + m * air[k]
         for x, out, gain in ((co2, CO2_OUTSIDE, people * CO2_PERSON / fresh * 1e6),
                              (w, w[0], people * WATER_PERSON / (fresh * 1.2e-3))):

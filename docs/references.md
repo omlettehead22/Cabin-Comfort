@@ -16,6 +16,17 @@
 3. Lesage M, Chalet D, Migaud J (2025). Optimising Ventilation Strategies for Improved Driving Range and Comfort in
    Electric Vehicles. World Electric Vehicle Journal 16(2), 98. doi:10.3390/wevj16020098. Simulated Renault Zoe in deep
    cold: heat-pump power falls from 2.97 to 2.31 kW with recirculation, about 22%.
+4. Leighton D, Rugh J (2016). Increasing EDV Range through Intelligent Cabin Air Handling Strategies: Annual Progress Report.
+   NREL/MP-5400-65054. https://docs.nlr.gov/docs/fy16osti/65054.pdf
+5. Lorenz M (2015). Reduction of Heating Loads and Interior Window Fogging in Vehicles. Dissertation, Technische Universitaet
+   Muenchen. https://www.epc.ed.tum.de/fileadmin/w00cgc/td/Forschung/Dissertationen/lorenz2015.pdf
+6. Wei D, Nielsen F, Karlsson H, Ekberg L, Dalenbaeck J-O (2023). Vehicle cabin air quality: influence of air recirculation on
+   energy use, particles, and CO2. Environmental Science and Pollution Research. doi:10.1007/s11356-023-25219-x
+7. Li, Brewer, Pham, Jung (2018). Reducing Mobile Air Conditioner (MAC) Power Consumption Using Active
+   Cabin-Air-Recirculation in A Plug-In Hybrid Electric Vehicle (PHEV). World Electric Vehicle Journal 9(4), 51.
+   doi:10.3390/wevj9040051
+8. Muratori L, Peretto L, Pulvirenti B, Di Sante R, Bottiglieri G, Coiro F (2022). Optimal Control of Air Conditioning Systems by
+   Means of CO2 Sensors in Electric Vehicles. Sensors 22(3), 1190. doi:10.3390/s22031190
 
 **Heater types**
 - e-Golf: Volkswagen 2015 press kit, https://media.vw.com/press-kits/2015-e-golf-press-kit
